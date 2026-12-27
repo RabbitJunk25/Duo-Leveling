@@ -1,9 +1,9 @@
 import { ComponentRef, RefObject, useEffect, useLayoutEffect, useRef } from 'react';
-import type { View } from 'react-native';
+import type { View, ViewStyle } from 'react-native';
+import type { Swipe } from './useSwipe';
 
 const EDGE = 24; // px at the sides of the screen, where iPhones have their own swipe to go back
-const OUT_MS = 130;
-const IN_MS = 260;
+const GAP = 14; // px between two cards
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -16,66 +16,114 @@ function taken(from: EventTarget | null, page: HTMLElement) {
   return false;
 }
 
-/** Moves the highlight in the tab bar along with the finger, in tabs. */
-function lead(tabs: number, dragging: boolean) {
-  const root = document.documentElement.style;
-  root.setProperty('--swipe', `${tabs * 100}%`);
-  if (dragging) root.setProperty('--swipe-time', '0ms');
-  else root.removeProperty('--swipe-time');
-}
+/** Where a page lies: 0 for the open one, -1 and 1 for the ones beside it. `--lift` goes from 0 (at rest) to 1 (a loose card). */
+export const cardStyle = (side: number) =>
+  ({
+    transform: `translateX(calc(${side} * (100% + ${GAP}px))) scale(calc(1 - 0.045 * var(--lift, 0)))`,
+    borderRadius: 'calc(34px * var(--lift, 0))',
+  }) as unknown as ViewStyle;
 
-/** Swipe left or right anywhere on the page to go to the tab beside it. The page follows the finger. */
-export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, at: number, count: number, onChange: (to: number) => void) {
-  const now = useRef({ at, count, onChange });
-  now.current = { at, count, onChange };
-  const coming = useRef(0); // 1: the new tab enters from the right, -1: from the left
-  const busy = useRef(false);
+/** Swipe left or right anywhere on the page: it slides out as a card, and the tab beside it slides in. */
+export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe: Swipe) {
+  const now = useRef(swipe);
+  now.current = swipe;
+  const reset = useRef(() => {});
 
-  // The new tab has just been drawn: let it slide in.
-  useLayoutEffect(() => {
-    const page = ref.current as unknown as HTMLElement | null;
-    const side = coming.current;
-    coming.current = 0;
-    busy.current = false;
-    lead(0, false);
-    if (!page) return;
-    page.style.transform = '';
-    page.style.opacity = '';
-    page.getAnimations().forEach((a) => a.cancel());
-    if (side && !reducedMotion())
-      page.animate(
-        [
-          { transform: `translateX(${side * 45}%)`, opacity: 0 },
-          { transform: 'none', opacity: 1 },
-        ],
-        { duration: IN_MS, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
-      );
-  }, [at, ref]);
+  // The card that slid in is now the open tab, and lies where the old one was: nothing seems to move.
+  useLayoutEffect(() => reset.current(), [swipe.at]);
 
   useEffect(() => {
-    const page = ref.current as unknown as HTMLElement | null;
-    if (!page) return;
-    let start: { x: number; y: number; t: number } | null = null;
+    const track = ref.current as unknown as HTMLElement | null;
+    if (!track) return;
+    const root = document.documentElement.style;
+    let start: { x: number; y: number } | null = null;
     let swiping = false;
+    let peek: number | null = null;
     let dx = 0;
+    let last = { x: 0, t: 0 };
+    let speed = 0; // px a millisecond
+    let frame = 0;
+    let finish: (() => void) | null = null; // set while the cards slide on by themselves
 
-    const home = () => {
-      if (!reducedMotion()) page.animate([{ transform: page.style.transform || 'none' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
-      page.style.transform = '';
-      lead(0, false);
+    const step = () => track.clientWidth + GAP;
+    const show = (tab: number | null) => {
+      if (tab === peek) return;
+      peek = tab;
+      now.current.onPeek(tab);
+    };
+    const draw = (x: number) => {
+      dx = x;
+      const away = Math.min(Math.abs(x), Math.abs(step() - Math.abs(x)));
+      track.style.transform = `translateX(${x}px)`;
+      track.style.setProperty('--lift', String(Math.min(1, away / (step() * 0.16))));
+      // The highlight in the tab bar moves along.
+      root.setProperty('--swipe', `${(-x / step()) * 100}%`);
+      root.setProperty('--swipe-time', '0ms');
+    };
+    const rest = () => {
+      cancelAnimationFrame(frame);
+      finish = null;
+      if (swiping) start = null; // but a touch that has just begun may still become the next swipe
+      swiping = false;
+      dx = 0;
+      track.style.transform = '';
+      track.style.willChange = '';
+      track.style.removeProperty('--lift');
+      root.removeProperty('--swipe');
+      root.removeProperty('--swipe-time');
+      show(null);
+    };
+    reset.current = rest;
+
+    /** Lets the cards slide on from where the finger left them, at the speed it had. */
+    const slide = (to: number, done: () => void) => {
+      const from = dx;
+      const ms = Math.max(170, Math.min(340, Math.abs(to - from) / Math.max(Math.abs(speed), 0.9)));
+      const began = performance.now();
+      finish = () => {
+        cancelAnimationFrame(frame);
+        finish = null;
+        done();
+      };
+      const tick = (t: number) => {
+        const p = Math.min(1, Math.max(0, (t - began) / ms));
+        draw(from + (to - from) * (1 - (1 - p) ** 3));
+        if (p < 1) frame = requestAnimationFrame(tick);
+        else finish?.();
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    // A touch keeps reporting to the element it began on, even when that page has made way for the next one.
+    let held: HTMLElement | null = null;
+    const follow = (el: HTMLElement | null) => {
+      held?.removeEventListener('touchmove', move);
+      held?.removeEventListener('touchend', up);
+      held?.removeEventListener('touchcancel', up);
+      held = el;
+      held?.addEventListener('touchmove', move, { passive: false });
+      held?.addEventListener('touchend', up);
+      held?.addEventListener('touchcancel', up);
     };
     const down = (e: TouchEvent) => {
-      if (swiping) home(); // a second finger
-      swiping = false;
+      if (swiping) {
+        swiping = false; // a second finger
+        slide(0, rest);
+      }
       start = null;
+      if (e.touches.length > 1) return;
+      finish?.(); // swiping on before the last card has landed
       const { clientX: x, clientY: y } = e.touches[0];
-      if (busy.current || e.touches.length > 1 || x < EDGE || x > window.innerWidth - EDGE || taken(e.target, page)) return;
-      start = { x, y, t: e.timeStamp };
-      dx = 0;
+      if (x < EDGE || x > window.innerWidth - EDGE || taken(e.target, track.parentElement!)) return;
+      start = { x, y };
+      follow(e.target as HTMLElement);
+      last = { x, t: e.timeStamp };
+      speed = 0;
     };
     const move = (e: TouchEvent) => {
       if (!start) return;
-      const x = e.touches[0].clientX - start.x;
+      const at = e.touches[0].clientX;
+      const x = at - start.x;
       const y = e.touches[0].clientY - start.y;
       if (!swiping) {
         if (Math.abs(x) < 10 && Math.abs(y) < 10) return;
@@ -85,51 +133,48 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, at: n
           return;
         }
         swiping = true;
+        start.x = at - Math.sign(x); // begin under the finger, without a jump
+        track.style.willChange = 'transform';
       }
       if (e.cancelable) e.preventDefault();
-      const { at: i, count: n } = now.current;
-      const end = x > 0 ? i === 0 : i === n - 1;
-      dx = end ? x * 0.2 : x; // nothing on that side: give way only a little
-      if (!reducedMotion()) page.style.transform = `translateX(${dx}px)`;
-      lead(-dx / page.clientWidth, true);
-    };
-    const up = (e: TouchEvent) => {
-      if (!start || !swiping) {
-        start = null;
+      if (e.timeStamp > last.t) speed = speed * 0.4 + ((at - last.x) / (e.timeStamp - last.t)) * 0.6;
+      last = { x: at, t: e.timeStamp };
+      if (reducedMotion()) {
+        dx = at - start.x;
         return;
       }
-      if (e.cancelable) e.preventDefault(); // the end of a swipe is not a tap
-      const speed = Math.abs(dx) / Math.max(1, e.timeStamp - start.t);
+      const moved = at - start.x;
+      const to = now.current.at + (moved < 0 ? 1 : -1);
+      const there = to >= 0 && to < now.current.count;
+      show(there ? to : null);
+      draw(there ? Math.max(-step(), Math.min(step(), moved)) : moved * 0.2); // nothing on that side: give way only a little
+    };
+    const up = (e: TouchEvent) => {
+      const was = swiping;
       start = null;
       swiping = false;
+      if (!was) return;
+      if (e.cancelable) e.preventDefault(); // the end of a swipe is not a tap
+      if (e.timeStamp - last.t > 90) speed = 0; // the finger had stopped
       const side = dx < 0 ? 1 : -1;
       const to = now.current.at + side;
-      const far = Math.abs(dx) > page.clientWidth * 0.28 || (Math.abs(dx) > 36 && speed > 0.35);
-      if (e.type === 'touchcancel' || !far || to < 0 || to >= now.current.count) return home();
-      busy.current = true;
-      lead(side, false);
-      const change = () => {
-        if (!busy.current) return; // another tab was opened meanwhile
-        coming.current = side;
-        now.current.onChange(to);
-      };
-      if (reducedMotion()) return change();
-      const leave = page.animate(
-        [{ transform: page.style.transform, opacity: 1 }, { transform: `translateX(${-side * 60}%)`, opacity: 0 }],
-        { duration: OUT_MS, easing: 'ease-in', fill: 'forwards' },
-      );
-      leave.onfinish = change;
+      const there = to >= 0 && to < now.current.count;
+      const onwards = -side * speed; // above 0 in the direction of the swipe
+      const go = there && e.type !== 'touchcancel' && onwards > -0.2 && (Math.abs(dx) > step() * 0.35 || onwards > 0.3);
+      if (reducedMotion()) {
+        rest();
+        if (go) now.current.onChange(to);
+      } else if (go) slide(-side * step(), () => now.current.onChange(to));
+      else slide(0, rest);
     };
 
-    page.addEventListener('touchstart', down, { passive: true });
-    page.addEventListener('touchmove', move, { passive: false });
-    page.addEventListener('touchend', up);
-    page.addEventListener('touchcancel', up);
+    // The frame around the cards stays where it is, so it feels every touch, also while they slide.
+    const frameBox = track.parentElement!;
+    frameBox.addEventListener('touchstart', down, { passive: true });
     return () => {
-      page.removeEventListener('touchstart', down);
-      page.removeEventListener('touchmove', move);
-      page.removeEventListener('touchend', up);
-      page.removeEventListener('touchcancel', up);
+      rest();
+      follow(null);
+      frameBox.removeEventListener('touchstart', down);
     };
   }, [ref]);
 }

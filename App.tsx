@@ -20,7 +20,7 @@ import { Arrival, Flow, FlowContext, SheetPage, Tab } from './src/flow/context';
 import { say } from './src/flow/speech';
 import { VoicePlayer } from './src/flow/VoicePlayer';
 import { Train } from './src/flow/Train';
-import { useSwipe } from './src/flow/useSwipe';
+import { cardStyle, useSwipe } from './src/flow/useSwipe';
 import { alertsVisit } from './src/push';
 import { AlertsPage } from './src/screens/AlertsPage';
 import { Onboarding } from './src/screens/Onboarding';
@@ -121,10 +121,17 @@ export default function App() {
               </Pressable>
             ) : null}
             <TabPages tab={tab} onChange={go}>
-              {tab === 'today' && <Today app={app} />}
-              {tab === 'plan' && <Plan app={app} note={arrival?.note} />}
-              {tab === 'party' && <Party app={app} hit={arrival?.hit} />}
-              {tab === 'progress' && <Progress app={app} />}
+              {(key) =>
+                key === 'today' ? (
+                  <Today app={app} />
+                ) : key === 'plan' ? (
+                  <Plan app={app} note={key === tab ? arrival?.note : undefined} />
+                ) : key === 'party' ? (
+                  <Party app={app} hit={key === tab ? arrival?.hit : undefined} />
+                ) : (
+                  <Progress app={app} />
+                )
+              }
             </TabPages>
             <TabBar tabs={TABS} value={tab} onChange={go} />
           </Layer>
@@ -166,15 +173,30 @@ const hidden = (under: boolean) =>
     ? { inert: under }
     : ({ importantForAccessibility: under ? 'no-hide-descendants' : 'auto' } as const);
 
-/** The tab that is open. Swiping sideways opens the one beside it. */
-function TabPages({ tab, onChange, children }: { tab: Tab; onChange: (to: Tab) => void; children: ReactNode }) {
-  const page = useRef<React.ComponentRef<typeof View>>(null);
+/** The tab that is open. While you swipe, the one beside it is there too, and the two slide along as cards. */
+function TabPages({
+  tab,
+  onChange,
+  children,
+}: {
+  tab: Tab;
+  onChange: (to: Tab) => void;
+  children: (tab: Tab) => ReactNode;
+}) {
+  const track = useRef<React.ComponentRef<typeof View>>(null);
+  const [peek, setPeek] = useState<number | null>(null);
   const at = TABS.findIndex((t) => t.key === tab);
-  useSwipe(page, at, TABS.length, (to) => onChange(TABS[to].key));
+  useSwipe(track, { at, count: TABS.length, onPeek: setPeek, onChange: (to) => onChange(TABS[to].key) });
   return (
     <View style={styles.pages}>
-      <View ref={page} style={styles.fill}>
-        {children}
+      <View ref={track} style={styles.fill}>
+        {TABS.map(({ key }, i) =>
+          i === at || i === peek ? (
+            <View key={key} style={[styles.card, cardStyle(i - at)]} {...hidden(i !== at)}>
+              {children(key)}
+            </View>
+          ) : null,
+        )}
       </View>
     </View>
   );
@@ -205,7 +227,8 @@ function Layer({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   fill: { flex: 1 },
-  pages: { flex: 1, overflow: 'hidden' },
+  pages: { flex: 1, overflow: 'hidden', backgroundColor: '#04070E' },
+  card: { ...StyleSheet.absoluteFill, overflow: 'hidden', backgroundColor: colors.bg },
   sheet: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
   update: { backgroundColor: colors.success, paddingVertical: 12, paddingHorizontal: 16 },
   updateText: { color: colors.bg, fontSize: 15, fontWeight: '700', textAlign: 'center' },
