@@ -99,7 +99,7 @@ const shine = web({
 });
 const shade = web({ boxShadow: '0 10px 30px rgba(0,0,0,0.42), 0 2px 8px rgba(0,0,0,0.3)' });
 const lens = web({
-  backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03))',
+  backgroundImage: 'var(--lens-shine, linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03)))',
   boxShadow: [
     'inset 0 1px 0.5px rgba(255,255,255,0.42)',
     'inset 0 -1px 0.5px rgba(255,255,255,0.14)',
@@ -123,7 +123,7 @@ const s = StyleSheet.create({
   // Without the blur, letters behind the bar would run through its own.
   solid: { backgroundColor: GREY },
   drop: { position: 'absolute', top: 5, bottom: 5, left: 0, paddingHorizontal: 5 },
-  lens: { flex: 1, borderRadius: HEIGHT / 2, backgroundColor: 'rgba(58, 58, 60, 0.6)' },
+  lens: { flex: 1, borderRadius: HEIGHT / 2, backgroundColor: themed('lens-tint', 'rgba(58, 58, 60, 0.6)') },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4 },
   label: {
     color: LABEL,
