@@ -6,8 +6,8 @@ export const SEASON_FIRST_YEAR = 2027;
 
 export const MAX_MEMBERS = 10;
 
-// The party relay, a free Cloudflare Worker deployed from the relay folder.
-// This version has none yet, so parties and alerts are off. Deploy relay/ and put its address here to turn them on.
-export const RELAY_URL: string = process.env.EXPO_PUBLIC_RELAY_URL || '';
+// The party relay, a free Cloudflare Worker. This is the one of the original app (Shadow-Steel/Duo-Leveling), so both
+// versions can share a party. Keep what is sent to it (src/relay.ts, PlayerState) the same as in the original.
+export const RELAY_URL: string = process.env.EXPO_PUBLIC_RELAY_URL || 'https://duo-relay.duoleveling-party.workers.dev';
 // Where the web version lives. The Android app opens it to turn on party alerts.
 export const APP_URL: string = process.env.EXPO_PUBLIC_APP_URL || 'https://rabbitjunk25.github.io/Duo-Leveling/';

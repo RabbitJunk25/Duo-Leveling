@@ -1,7 +1,7 @@
 # Duo Leveling
 
 > A separate version of [Shadow-Steel/Duo-Leveling](https://github.com/Shadow-Steel/Duo-Leveling). It has its own website and
-> Android app, and no party relay yet: parties and alerts stay off until `RELAY_URL` in `src/config.ts` is set.
+> Android app, and shares the original's party relay, so players of both versions can be in one party.
 
 A daily challenge for up to 10 friends, 20+ pushups and 30+ ab reps every day, and a training plan for everyone's own
 fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a coach that talks, and streaks.
