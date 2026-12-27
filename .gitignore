@@ -43,3 +43,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# built by scripts/android/watch-app
+/seed/
+__pycache__/
