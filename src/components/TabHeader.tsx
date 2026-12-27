@@ -5,7 +5,7 @@ import { useFlow } from '../flow/context';
 import type { Tab } from '../flow/context';
 import { colors, display } from '../theme';
 import type { AppModel } from '../useApp';
-import { IconButton } from './kit';
+import { IconButton, MenuButton } from './kit';
 
 /** The title of the open tab. It stays in place while the pages below it scroll and slide. Settings is always on the right. */
 export function TabHeader({ app, tab }: { app: AppModel; tab: Tab }) {
@@ -32,7 +32,7 @@ export function TabHeader({ app, tab }: { app: AppModel; tab: Tab }) {
         <IconButton name="plus" label="New goal" onPress={() => open({ kind: 'wizard' })} />
       ) : null}
       <View style={s.menu}>
-        <IconButton name="menu" label="Settings" plain size={28} color={colors.text} onPress={() => open({ kind: 'settings' })} />
+        <MenuButton label="Settings" onPress={() => open({ kind: 'settings' })} />
       </View>
     </View>
   );

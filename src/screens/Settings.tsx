@@ -78,7 +78,7 @@ export function Settings({ app, update }: { app: AppModel; update: AppUpdate }) 
     );
 
   return (
-    <Sheet title="Settings" onBack={back}>
+    <Sheet title="Settings" onBack={back} menu>
       <LinkCard
         icon="watch"
         title="Watch"

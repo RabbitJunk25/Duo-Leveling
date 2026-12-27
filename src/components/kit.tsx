@@ -54,6 +54,7 @@ export function Sheet({
   title,
   onBack,
   close,
+  menu,
   right,
   above,
   footer,
@@ -64,6 +65,7 @@ export function Sheet({
   title: string;
   onBack?: () => void; // without it there is no button on the left
   close?: boolean; // a cross in place of the arrow
+  menu?: boolean; // the menu button of the tabs in place of the arrow
   right?: ReactNode;
   above?: ReactNode; // stays in place while the rest scrolls
   footer?: ReactNode;
@@ -74,7 +76,13 @@ export function Sheet({
   return (
     <KeyboardAvoidingView style={s.sheet} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
       <View style={s.head}>
-        {onBack ? <IconButton name={close ? 'x' : 'back'} label={close ? 'Close' : 'Back'} onPress={onBack} /> : null}
+        {onBack && menu ? (
+          <View style={{ marginLeft: -11 }}>
+            <MenuButton label="Close" onPress={onBack} />
+          </View>
+        ) : onBack ? (
+          <IconButton name={close ? 'x' : 'back'} label={close ? 'Close' : 'Back'} onPress={onBack} />
+        ) : null}
         <Text style={s.headTitle} accessibilityRole="header" numberOfLines={2}>
           {title}
         </Text>
@@ -290,6 +298,11 @@ export function IconButton({
       <Icon name={name} size={size} color={color} />
     </Pressable>
   );
+}
+
+/** Opens Settings from the tabs, and closes it again. */
+export function MenuButton({ label, onPress }: { label: string; onPress: () => void }) {
+  return <IconButton name="menu" label={label} plain size={28} color={colors.text} onPress={onPress} />;
 }
 
 type Choice<T> = readonly [value: T, label: string];
