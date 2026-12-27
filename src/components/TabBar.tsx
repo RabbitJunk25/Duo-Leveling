@@ -24,10 +24,12 @@ export const bleed = web({ marginBottom: `calc(-1 * ${HOME})` });
 export function TabBar<T extends IconName>({
   tabs,
   value,
+  lit = value,
   onChange,
 }: {
   tabs: readonly { key: T; label: string }[];
   value: T;
+  lit?: T; // the one in colour, which during a swipe can already be the next
   onChange: (key: T) => void;
 }) {
   const solid = !WEB || wants('(prefers-reduced-transparency: reduce)');
@@ -54,7 +56,7 @@ export function TabBar<T extends IconName>({
           <View style={[s.lens, lens]} />
         </View>
         {tabs.map((t) => {
-          const active = t.key === value;
+          const active = t.key === lit;
           return (
             <Pressable
               key={t.key}
@@ -65,7 +67,7 @@ export function TabBar<T extends IconName>({
               ]}
               onPress={() => onChange(t.key)}
               accessibilityRole="tab"
-              aria-selected={active}
+              aria-selected={t.key === value}
             >
               <Icon name={t.key} size={24} color={active ? LIT : LABEL} />
               <Text style={[s.label, active && { color: LIT }]} numberOfLines={1}>

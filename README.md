@@ -9,7 +9,7 @@ fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a
 
 ## What it does
 
-Four tabs: Today, Plan, Party and Progress. Settings is the button at the top right of every tab, and the Coach is beside it on Today.
+Four tabs: Today, Plan, Party and Progress. Settings is the button at the top right of every tab. The Coach is under Progress, Body and injuries.
 
 ### The daily quest
 - **Daily reminder** at the time each person picks (change it in Settings).
@@ -39,7 +39,7 @@ Four tabs: Today, Plan, Party and Progress. Settings is the button at the top ri
 - Connect a **Samsung, Apple, Xiaomi, Honor, OPPO or Huawei** watch under Today, Plan or Settings. The app says honestly what
   each brand shares on your phone, and you choose what it may read: sleep, heart rate, steps, workouts and weight.
 - A short night or a high resting heart rate makes today's session a little easier. Football or a ride counts as cardio, so
-  the next run gets shorter. You always have the last word under Coach.
+  the next run gets shorter. You always have the last word: tap how you feel on Today.
 - It fills in the sleep and steps habits, and any goal you allow it to, such as "Sleep 7 hours" or "Run 5 km". Progress
   shows your nights, your resting heart rate over eight weeks and your cardio minutes. Runs show your easy heart rate zone.
 - Android reads from Google's **Health Connect**, where the watch apps put their numbers. Apple only lets apps from its store

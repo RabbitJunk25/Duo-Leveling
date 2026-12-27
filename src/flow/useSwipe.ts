@@ -5,6 +5,7 @@ export interface Swipe {
   at: number; // the tab that is open
   count: number;
   onNeed: (tab: number) => void; // this tab is about to slide in, so it has to be there
+  onAim: (tab: number | null) => void; // where the swipe is heading, before the page has landed; null: nowhere
   onChange: (tab: number) => void;
 }
 

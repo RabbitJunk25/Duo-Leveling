@@ -58,11 +58,15 @@ export function Tabs({ app, ref }: { app: AppModel; ref: React.Ref<TabsHandle> }
   }, [at]);
   const need = useCallback((i: number) => setMade((m) => (m.includes(i) ? m : [...m, i])), []);
 
-  useSwipe(track, { at, count: TABS.length, onNeed: need, onChange: (to) => go(TABS[to].key) });
+  // The title and the bar already name the tab a swipe is heading for, so they don't lag behind the finger.
+  const [aim, setAim] = useState<number | null>(null);
+  const named = aim === null ? tab : TABS[aim].key;
+
+  useSwipe(track, { at, count: TABS.length, onNeed: need, onAim: setAim, onChange: (to) => go(TABS[to].key) });
 
   return (
     <>
-      <TabHeader app={app} tab={tab} />
+      <TabHeader app={app} tab={named} />
       <View style={s.pages} id="tabs">
         <View ref={track} style={[s.fill, trackStyle]}>
           {TABS.map(({ key }, i) =>
@@ -74,7 +78,7 @@ export function Tabs({ app, ref }: { app: AppModel; ref: React.Ref<TabsHandle> }
           )}
         </View>
       </View>
-      <TabBar tabs={TABS} value={tab} onChange={go} />
+      <TabBar tabs={TABS} value={tab} lit={named} onChange={go} />
     </>
   );
 }

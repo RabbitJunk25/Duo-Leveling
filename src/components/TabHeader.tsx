@@ -28,7 +28,6 @@ export function TabHeader({ app, tab }: { app: AppModel; tab: Tab }) {
           {sub}
         </Text>
       </View>
-      {tab === 'today' ? <IconButton name="chat" label="Coach" onPress={() => open({ kind: 'coach' })} /> : null}
       {tab === 'plan' && app.fit.goals.length ? (
         <IconButton name="plus" label="New goal" onPress={() => open({ kind: 'wizard' })} />
       ) : null}

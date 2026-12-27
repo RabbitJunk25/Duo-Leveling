@@ -49,6 +49,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
     let dx = 0;
     let last = { x: 0, t: 0 };
     let speed = 0; // px a millisecond
+    let aimed: number | null = null;
     let running: Animation[] = [];
     let finish: (() => void) | null = null; // set while the pages slide on by themselves
     let lens: HTMLElement | null = null;
@@ -56,6 +57,11 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
     const trackAt = (x: number) => `translate3d(${x}px, 0, 0)`;
     const lensAt = (x: number) => `${(-x / step) * 100}% 0`;
 
+    const aim = (tab: number | null) => {
+      if (tab === aimed) return;
+      aimed = tab;
+      now.current.onAim(tab);
+    };
     const loosen = () => {
       moving = true;
       drawings.sliding = true;
@@ -79,6 +85,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       dx = 0;
       if (!moving) return;
       moving = false;
+      aim(null);
       drawings.sliding = false;
       track.style.transform = '';
       if (lens) {
@@ -164,6 +171,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       const to = now.current.at + (moved < 0 ? 1 : -1);
       const there = to >= 0 && to < now.current.count;
       if (there) now.current.onNeed(to);
+      aim(there && Math.abs(moved) > step * 0.4 ? to : null);
       draw(there ? Math.max(-step, Math.min(step, moved)) : moved * 0.2); // nothing on that side: give way only a little
     };
     const up = (e: TouchEvent) => {
@@ -187,8 +195,13 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       if (!moving) {
         dx = 0;
         if (go) now.current.onChange(to);
-      } else if (go) slide(-side * step, () => now.current.onChange(to));
-      else slide(0, rest);
+      } else if (go) {
+        aim(to);
+        slide(-side * step, () => now.current.onChange(to));
+      } else {
+        aim(null);
+        slide(0, rest);
+      }
     };
 
     // The frame around the pages stays where it is, so it feels every touch, also while they slide.

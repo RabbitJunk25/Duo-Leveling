@@ -96,7 +96,7 @@ function Feeling({ app }: { app: AppModel }) {
         icon="chat"
         title={LEVEL_TITLES[level]}
         detail={detailFor(level, session, body.low.length > 0)}
-        onPress={() => open({ kind: 'coach' })}
+        onPress={() => open({ kind: 'check' })}
       >
         {numbers ? <BodyNumbers body={body} /> : null}
       </LinkCard>
