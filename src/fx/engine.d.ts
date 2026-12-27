@@ -13,4 +13,4 @@ export interface Fx {
   play: Play;
   stop(): void;
 }
-export function createFx(canvas: HTMLCanvasElement, options?: { calm?: boolean; fps?: number }): Fx;
+export function createFx(canvas: HTMLCanvasElement, options?: { calm?: boolean; fps?: number; resting?: () => boolean }): Fx;

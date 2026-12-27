@@ -4,7 +4,7 @@ import type { View } from 'react-native';
 export interface Swipe {
   at: number; // the tab that is open
   count: number;
-  onPeek: (tab: number | null) => void; // draw this tab as well: it is about to slide in
+  onNeed: (tab: number) => void; // this tab is about to slide in, so it has to be there
   onChange: (tab: number) => void;
 }
 
@@ -12,4 +12,6 @@ export interface Swipe {
 export function useSwipe(_track: RefObject<ComponentRef<typeof View> | null>, _swipe: Swipe) {}
 
 /** Where a page lies: 0 for the open one, -1 and 1 for the ones beside it. */
-export const cardStyle = (_side: number) => null;
+export const cardStyle = (side: number) => (side ? ({ display: 'none' } as const) : null);
+export const trackStyle = null;
+export const BAR_LENS = 'tab-lens';

@@ -14,32 +14,21 @@ import {
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { iconFont } from './src/components/icons';
-import { bleed, TabBar } from './src/components/TabBar';
+import { bleed } from './src/components/TabBar';
 import { Celebration } from './src/flow/Celebration';
 import { Arrival, Flow, FlowContext, SheetPage, Tab } from './src/flow/context';
 import { say } from './src/flow/speech';
 import { VoicePlayer } from './src/flow/VoicePlayer';
+import { Tabs, TabsHandle } from './src/flow/Tabs';
 import { Train } from './src/flow/Train';
-import { cardStyle, useSwipe } from './src/flow/useSwipe';
 import { alertsVisit } from './src/push';
 import { AlertsPage } from './src/screens/AlertsPage';
 import { Onboarding } from './src/screens/Onboarding';
-import { Party } from './src/screens/Party';
-import { Plan } from './src/screens/Plan';
-import { Progress } from './src/screens/Progress';
-import { Today } from './src/screens/Today';
 import { SheetView } from './src/sheets';
 import { colors } from './src/theme';
 import { useAppUpdate } from './src/updates';
 import { useApp } from './src/useApp';
 import { useGame } from './src/useGame';
-
-const TABS: { key: Tab; label: string }[] = [
-  { key: 'today', label: 'Today' },
-  { key: 'plan', label: 'Plan' },
-  { key: 'party', label: 'Party' },
-  { key: 'progress', label: 'Progress' },
-];
 
 const visit = alertsVisit();
 
@@ -49,17 +38,15 @@ export default function App() {
   const update = useAppUpdate();
   const [fontsLoaded, fontError] = useFonts({ ChakraPetch_600SemiBold, ChakraPetch_700Bold, ...iconFont });
   const [training, setTraining] = useState(false);
-  const [tab, setTab] = useState<Tab>('today');
-  const [arrival, setArrival] = useState<Arrival | null>(null);
   const [sheets, setSheets] = useState<{ key: number; page: SheetPage }[]>([]);
   const nextKey = useRef(1);
   const step = training ? undefined : game.steps[0];
   const covered = training || !!step;
 
+  const tabs = useRef<TabsHandle>(null);
   const go = useCallback((to: Tab, with_?: Arrival) => {
-    setSheets([]);
-    setArrival(with_ ?? null);
-    setTab(to);
+    setSheets((s) => (s.length ? [] : s));
+    tabs.current?.go(to, with_);
   }, []);
   const open = useCallback((page: SheetPage) => {
     const key = nextKey.current++;
@@ -93,7 +80,7 @@ export default function App() {
   const onBack = useRef<() => boolean>(() => false);
   onBack.current = () => {
     if (sheets.length) back();
-    else if (tab !== 'today') go('today');
+    else if (tabs.current && tabs.current.tab() !== 'today') go('today');
     else return false;
     return true;
   };
@@ -120,20 +107,7 @@ export default function App() {
                 </Text>
               </Pressable>
             ) : null}
-            <TabPages tab={tab} onChange={go}>
-              {(key) =>
-                key === 'today' ? (
-                  <Today app={app} />
-                ) : key === 'plan' ? (
-                  <Plan app={app} note={key === tab ? arrival?.note : undefined} />
-                ) : key === 'party' ? (
-                  <Party app={app} hit={key === tab ? arrival?.hit : undefined} />
-                ) : (
-                  <Progress app={app} />
-                )
-              }
-            </TabPages>
-            <TabBar tabs={TABS} value={tab} onChange={go} />
+            <Tabs ref={tabs} app={app} />
           </Layer>
           {sheets.map(({ key, page }, i) => (
             <Layer key={key} flow={flow} under={i < sheets.length - 1} sheet>
@@ -173,35 +147,6 @@ const hidden = (under: boolean) =>
     ? { inert: under }
     : ({ importantForAccessibility: under ? 'no-hide-descendants' : 'auto' } as const);
 
-/** The tab that is open. While you swipe, the one beside it is there too, and the two slide along as cards. */
-function TabPages({
-  tab,
-  onChange,
-  children,
-}: {
-  tab: Tab;
-  onChange: (to: Tab) => void;
-  children: (tab: Tab) => ReactNode;
-}) {
-  const track = useRef<React.ComponentRef<typeof View>>(null);
-  const [peek, setPeek] = useState<number | null>(null);
-  const at = TABS.findIndex((t) => t.key === tab);
-  useSwipe(track, { at, count: TABS.length, onPeek: setPeek, onChange: (to) => onChange(TABS[to].key) });
-  return (
-    <View style={styles.pages} id="tabs">
-      <View ref={track} style={styles.fill}>
-        {TABS.map(({ key }, i) =>
-          i === at || i === peek ? (
-            <View key={key} style={[styles.card, cardStyle(i - at)]} {...hidden(i !== at)}>
-              {children(key)}
-            </View>
-          ) : null,
-        )}
-      </View>
-    </View>
-  );
-}
-
 /** The tabs, or one full-screen page. Whatever is under another one keeps its state, but rests and can't be reached. */
 function Layer({
   flow,
@@ -227,8 +172,6 @@ function Layer({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   fill: { flex: 1 },
-  pages: { flex: 1, overflow: 'hidden', backgroundColor: '#04070E' },
-  card: { ...StyleSheet.absoluteFill, overflow: 'hidden', backgroundColor: colors.bg },
   sheet: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
   update: { backgroundColor: colors.success, paddingVertical: 12, paddingHorizontal: 16 },
   updateText: { color: colors.bg, fontSize: 15, fontWeight: '700', textAlign: 'center' },

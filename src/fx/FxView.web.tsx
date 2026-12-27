@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { createFx, Fx } from './engine';
+import { rest } from './rest';
 import { FxHandle, FxProps } from './types';
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +13,9 @@ export const FxView = forwardRef<FxHandle, FxProps>(function FxView({ scene, sty
   current.current = scene;
 
   useLayoutEffect(() => {
-    fx.current = createFx(canvas.current!, { calm: reducedMotion() });
+    const el = canvas.current!;
+    // It stands still while the tabs slide, and on a page that is not the open one.
+    fx.current = createFx(el, { calm: reducedMotion(), resting: () => rest.sliding || !!el.closest('[inert]') });
     fx.current.set(current.current);
     return () => fx.current?.stop();
   }, []);

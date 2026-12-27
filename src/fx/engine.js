@@ -45,7 +45,7 @@ export const FORMS = [
 const SFX_FONT =
   'data:font/woff2;base64,d09GMgABAAAAAATcAA8AAAAACcwAAASJAAEBRwAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgAGQRCAqFIIQ5ATYCJAMgCxIABCAFiAoHIBckGBIbTggoHoNte+kJWzplqykmPOWJePh37Hfftm+ISMMjWbUEcuJ0miZCsSSaAv7/f6fdyaTgTCqm8jQVU/Ils1CgYiYstYC+9uwX6NZrfskExNh8XBMlcN28c0SvNEoRm+W0leJty/P//2rajUa881oswAg3kT/T9jvLSstqjQ59bVsMAsxm1ZYNPOCyNIGOB5K4tDdU9XaEtGpm9klu/DcLNBnhAxtslCGwVOD/H4DIMyca/jinbau+AXx2EiMDPgpwzqHrsQLMSCfONGB30o0FQSASUBGyYfLtAJZnpRWQza/+Gdf+LwDlgPGBgFQLTgETcCRk9MAFenAdAR1IOCbru6iD1BHqGvWC+vz/P/3a/6/v0XDFcNlw2rD/sCNgWi2E2qEJ1EEHpH8GogFA0WRzdSehGjW3tnJIEYOTU8whacdtbxK1iFt6xXal1CqKvAW07Q9IfAcTQRA9zR7jhW0xY6L+cUq8/Y7vpOjtVM7iO/Sdm18jjCYm0MRTpJqast6O9fpPrl2/t09JObZ33jA7eHgmEis5XbIIq+2i0ImJBcvcuueIfqqA9nO/dycGuU+633m4Jz5zJyb323vQBmBkpYHPFNbahNmkO/8/9iLRiQON3vMYUshnh66V85wI3ZCAYRfSkYSEt14oKOQiG163+LzH4m+H7ELRz0DKo7IzLs7ZH3LhR84dOBiw0P5Wtyrhm+fq3GOScGbjiS8UnVQpoM+Qqw4afZCj67GBN4ZqVbFz5U0HP6HI8SCvoUIQm9fMPTc0wxVSH00Bamd0q9g5KdPDfCen8occ7ieS232BLSoifwpVugUWO1UeTXUoDy6rdAup4JVAXE9UeXNPSkFeiTC9Nk7v623y6HoZdDpkRzdJnp5nFfMa+lPTz6G3V1x2p3kFuVA/Pe3ogPXtUesj5nt8lLSoOv0vCeVhwNvb5pZT3vaOF676KrHhnmzMNqoInP++/y0ABCJQeM3ols4l0v8sbfC3gPf5BAJ8hA6k/R3+99TCmtsF1CQQlAPXBeh8kUh/Lw//oGo99JYnAolCuEIHWmsdSOADk0o+RXNYCAkD892PgSLQ6gQuwlbAKSAojNlNSZsbypbcp2Ih4EEVQ4EiqpoJSKmuI7AktEHNpgJbqMVe4CK1BvyD5GVtFkMCuVharfQ0VNSM+AQoVONDNBSBeRQaSC4vxDJS05Dhq6LHqqMgY8QnZJKoLD0DZENt7Yy0DFLFiKGikd1sIhVNhtUohkEriXombRQYMfYOlvXCjgmsxFCoaaiY0rvrxYpGoSRII4SUqpBmnrBYEgWTbFzGh4aY4uWbNFgM/gnT2qugrNENhsA0jJo9CzNS0A8V/47TWTRlDBUFuzKM+GqxlIyaSegp8GXZBp1iuJuBghyfCUNOQY/P+IOYRaNYmXvQLjL2i2U2iBzppowSP3L09tRJNYkmlNW8qyHVwCdczKolSmoIVROMQepQ9z4TBjJ6GlpGBtEMNBpEY+mpxKhUoExbxbWY/2cExMjDfv9s8beX5u/TPz/uCmZB5MFbWqT5/wW5Xp8sIwc='; // Dela Gothic One (OFL), only the letters used
 
-export function createFx(canvas, { calm = false, fps = 12 } = {}) {
+export function createFx(canvas, { calm = false, fps = 12, resting = () => false } = {}) {
   const ctx = canvas.getContext('2d');
   let width = 0,
     height = 0,
@@ -1380,7 +1380,7 @@ export function createFx(canvas, { calm = false, fps = 12 } = {}) {
 
   function loop() {
     if (stopped) return;
-    frame(false);
+    if (!resting()) frame(false);
     raf = requestAnimationFrame(loop);
   }
 

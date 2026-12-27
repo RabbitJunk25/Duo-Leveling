@@ -1,5 +1,6 @@
 import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { BAR_LENS } from '../flow/useSwipe';
 import { Icon, IconName } from './icons';
 
 const WEB = Platform.OS === 'web';
@@ -41,11 +42,13 @@ export function TabBar<T extends IconName>({
           <View style={[StyleSheet.absoluteFill, s.tint, solid && s.solid, shine]} />
         </View>
         <View
+          id={BAR_LENS}
           pointerEvents="none"
           style={[
             s.drop,
-            { width: `${100 / tabs.length}%`, transform: [{ translateX: WEB ? `calc(${at * 100}% + var(--swipe, 0%))` : `${at * 100}%` }] },
-            !still && web({ transition: 'transform var(--swipe-time, 420ms) cubic-bezier(0.3, 1.35, 0.5, 1)' }),
+            web({ willChange: 'transform' }),
+            { width: `${100 / tabs.length}%`, transform: [{ translateX: `${at * 100}%` }] },
+            !still && web({ transition: 'transform 420ms cubic-bezier(0.3, 1.35, 0.5, 1)' }),
           ]}
         >
           <View style={[s.lens, lens]} />
