@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { HabitRing } from '../components/HabitRing';
 import { Icon, IconName } from '../components/icons';
-import { Card, Cta, IconButton, LinkCard, Page, Section, Tick } from '../components/kit';
+import { Card, Cta, LinkCard, Page, Section, Tick } from '../components/kit';
 import { SessionList } from '../components/moves';
 import { PushCard } from '../components/PushCard';
 import { BodyNumbers, PasteCard, WatchChip } from '../components/watch';
@@ -12,7 +12,7 @@ import { Workouts } from '../components/Workouts';
 import { needsRest } from '../coach/injury';
 import type { HabitDay, Level } from '../fit/data';
 import { setHabit } from '../fit/edit';
-import { LEVEL_TITLES, LONG_DAYS, placeOf, Session, weekday } from '../fit/week';
+import { LEVEL_TITLES, LONG_DAYS, placeOf, Session } from '../fit/week';
 import { useFlow } from '../flow/context';
 import { usePlan } from '../flow/usePlan';
 import { FORMS } from '../fx/engine';
@@ -38,47 +38,33 @@ function AlertsCard({ app }: { app: AppModel }) {
 }
 
 /** Rank, level and the streak fighter, who sleeps until enough of the party has cleared the day. */
-function Header({ today }: { today: string }) {
-  const { me, duo, others, covered, open } = useFlow();
+function Power() {
+  const { me, duo, others, covered } = useFlow();
   return (
-    <>
-      <View style={s.top}>
-        <View style={{ flex: 1 }}>
-          <Text style={s.weekday} accessibilityRole="header">
-            {LONG_DAYS[weekday(today)]}
-          </Text>
-          <Text style={s.dim}>
-            {me.streak} day streak, level {me.level}
-          </Text>
-        </View>
-        <IconButton name="chat" label="Coach" onPress={() => open({ kind: 'coach' })} />
-        <IconButton name="gear" label="Settings" onPress={() => open({ kind: 'settings' })} />
+    <View style={s.power}>
+      <RankBadge letter={me.rank.letter} size={40} />
+      <View style={{ flex: 1 }}>
+        <Text style={s.rank} numberOfLines={1}>
+          {me.rank.title}
+        </Text>
+        <Bar value={me.xpIntoLevel} max={me.xpForNext} height={7} />
+        <Text style={s.xp}>
+          {me.xpForNext - me.xpIntoLevel} XP to level {me.level + 1}
+        </Text>
       </View>
-      <View style={s.power}>
-        <RankBadge letter={me.rank.letter} size={40} />
-        <View style={{ flex: 1 }}>
-          <Text style={s.rank} numberOfLines={1}>
-            {me.rank.title}
-          </Text>
-          <Bar value={me.xpIntoLevel} max={me.xpForNext} height={7} />
-          <Text style={s.xp}>
-            {me.xpForNext - me.xpIntoLevel} XP to level {me.level + 1}
-          </Text>
-        </View>
-        <View style={s.fighterBox}>
-          {covered ? (
-            <View style={s.fighter} />
-          ) : (
-            <FxView
-              scene={{ type: 'fighter', form: duo.form, awake: duo.today }}
-              style={s.fighter}
-              label={`${others.length ? 'Party streak' : 'Streak'} ${duo.days} days, ${FORMS[duo.form].name} form${duo.today ? '' : ', asleep'}`}
-            />
-          )}
-          <Text style={[s.fighterDays, duo.today && { color: colors.gold }]}>{duo.days}</Text>
-        </View>
+      <View style={s.fighterBox}>
+        {covered ? (
+          <View style={s.fighter} />
+        ) : (
+          <FxView
+            scene={{ type: 'fighter', form: duo.form, awake: duo.today }}
+            style={s.fighter}
+            label={`${others.length ? 'Party streak' : 'Streak'} ${duo.days} days, ${FORMS[duo.form].name} form${duo.today ? '' : ', asleep'}`}
+          />
+        )}
+        <Text style={[s.fighterDays, duo.today && { color: colors.gold }]}>{duo.days}</Text>
       </View>
-    </>
+    </View>
   );
 }
 
@@ -302,7 +288,6 @@ export function Today({ app }: { app: AppModel }) {
   const { data, busy, refresh } = app.watch;
   return (
     <Page
-      top={<Header today={app.today} />}
       refresh={
         <RefreshControl
           refreshing={app.syncing || busy}
@@ -314,6 +299,7 @@ export function Today({ app }: { app: AppModel }) {
         />
       }
     >
+      <Power />
       <AlertsCard app={app} />
       {app.news ? (
         <Pressable onPress={app.clearNews} accessibilityRole="button" accessibilityHint="Closes this message">
@@ -336,10 +322,8 @@ export function Today({ app }: { app: AppModel }) {
 }
 
 const s = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  weekday: { color: colors.text, fontFamily: display, fontSize: 26, lineHeight: 32 },
   dim: { color: colors.textDim, fontSize: 14, lineHeight: 20 },
-  power: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10, marginBottom: 2 },
+  power: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 },
   rank: { color: colors.text, fontFamily: display, fontSize: 15, marginBottom: 6 },
   xp: { color: colors.textDim, fontSize: 13, marginTop: 5 },
   // The drawing has room for the aura, so it reaches past its place in the row.

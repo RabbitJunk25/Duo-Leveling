@@ -26,20 +26,12 @@ const tap = () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch((
 
 // ---- Pages -----------------------------------------------------------------------------
 
-/** One of the five tabs. */
+/** What scrolls on one of the tabs, below the title (see TabHeader). */
 export function Page({
-  title,
-  sub,
-  right,
-  top,
   children,
   refresh,
   scrollRef,
 }: {
-  title?: string;
-  sub?: string;
-  right?: ReactNode;
-  top?: ReactNode; // in place of the title
   children: ReactNode;
   refresh?: React.ReactElement<RefreshControlProps>;
   scrollRef?: Ref<ScrollViewInstance>;
@@ -52,17 +44,6 @@ export function Page({
       refreshControl={refresh}
       showsVerticalScrollIndicator={false}
     >
-      {top ?? (
-        <View style={s.top}>
-          <View style={{ flex: 1 }}>
-            <Text style={s.topTitle} accessibilityRole="header">
-              {title}
-            </Text>
-            {sub ? <Text style={s.dim}>{sub}</Text> : null}
-          </View>
-          {right}
-        </View>
-      )}
       {children}
     </ScrollView>
   );
@@ -547,9 +528,7 @@ export const text = StyleSheet.create({
 } satisfies Record<string, TextStyle>);
 
 const s = StyleSheet.create({
-  page: { padding: 16, paddingTop: 20, paddingBottom: TAB_BAR_ROOM },
-  top: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 },
-  topTitle: { color: colors.text, fontFamily: display, fontSize: 26, lineHeight: 32 },
+  page: { padding: 16, paddingTop: 12, paddingBottom: TAB_BAR_ROOM },
   sheet: { flex: 1, backgroundColor: colors.bg },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 68, paddingHorizontal: 16, paddingVertical: 12 },
   headTitle: { flex: 1, color: colors.text, fontFamily: display, fontSize: 19, lineHeight: 24 },

@@ -266,8 +266,6 @@ export function Progress({ app }: { app: AppModel }) {
   const most = Math.max(4, ...bars);
   return (
     <Page
-      title="Progress"
-      sub="Only you can see this page"
       refresh={<RefreshControl refreshing={app.syncing} onRefresh={app.sync} tintColor={colors.glow} />}
     >
       <Card>

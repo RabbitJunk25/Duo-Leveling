@@ -1,6 +1,7 @@
 import React, { ComponentRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { TabBar } from '../components/TabBar';
+import { TabHeader } from '../components/TabHeader';
 import { rest } from '../fx/rest';
 import { Party } from '../screens/Party';
 import { Plan } from '../screens/Plan';
@@ -61,6 +62,7 @@ export function Tabs({ app, ref }: { app: AppModel; ref: React.Ref<TabsHandle> }
 
   return (
     <>
+      <TabHeader app={app} tab={tab} />
       <View style={s.pages} id="tabs">
         <View ref={track} style={[s.fill, trackStyle]}>
           {TABS.map(({ key }, i) =>

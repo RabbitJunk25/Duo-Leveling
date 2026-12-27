@@ -68,8 +68,6 @@ export function Party({ app, hit }: { app: AppModel; hit?: number }) {
   const boss = BOSSES[raid.boss];
   return (
     <Page
-      title="Party"
-      sub={`Weekly raid, ${raid.daysLeft === 1 ? 'last day' : `${raid.daysLeft} days left`}`}
       refresh={<RefreshControl refreshing={app.syncing} onRefresh={app.sync} tintColor={colors.glow} />}
     >
       <SystemWindow>

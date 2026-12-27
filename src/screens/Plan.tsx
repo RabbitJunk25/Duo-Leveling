@@ -137,19 +137,7 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
   };
 
   return (
-    <Page
-      scrollRef={scroll}
-      title="Plan"
-      sub="Built around your own goals"
-      right={
-        fit.goals.length ? (
-          <Pressable onPress={() => open({ kind: 'wizard' })} accessibilityRole="button" style={s.add}>
-            <Icon name="plus" size={18} />
-            <Text style={s.addText}>New goal</Text>
-          </Pressable>
-        ) : null
-      }
-    >
+    <Page scrollRef={scroll}>
       {goal ? (
         <Card onPress={() => open({ kind: 'goal', id: goal.id })} label={`Main goal: ${goal.text}, ${stateText(goal, m)}`}>
           <View style={s.between}>
@@ -339,16 +327,6 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
 }
 
 const s = StyleSheet.create({
-  add: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    minHeight: 44,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    backgroundColor: colors.raised,
-  },
-  addText: { color: colors.text, fontSize: 15, fontWeight: '600' },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   tag: {
     color: colors.glow,

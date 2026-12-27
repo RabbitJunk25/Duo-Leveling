@@ -9,7 +9,7 @@ fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a
 
 ## What it does
 
-Four tabs: Today, Plan, Party and Progress. The Coach and Settings are the two buttons at the top of Today.
+Four tabs: Today, Plan, Party and Progress. Settings is the button at the top right of every tab, and the Coach is beside it on Today.
 
 ### The daily quest
 - **Daily reminder** at the time each person picks (change it in Settings).
