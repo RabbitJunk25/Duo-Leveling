@@ -4,7 +4,7 @@ import { AppState, Linking } from 'react-native';
 
 // Every release carries the name of its native half. If it differs from ours, the new version
 // needs native code this install doesn't have, and only a new APK can bring it.
-const RELEASE = 'https://github.com/Shadow-Steel/Duo-Leveling/releases/latest/download';
+const RELEASE = 'https://github.com/RabbitJunk25/Duo-Leveling/releases/latest/download';
 const RECHECK_MS = 10 * 60 * 1000;
 
 export type UpdateState = 'current' | 'checking' | 'ready' | 'install' | 'offline';

@@ -1,5 +1,8 @@
 # Duo Leveling
 
+> A separate version of [Shadow-Steel/Duo-Leveling](https://github.com/Shadow-Steel/Duo-Leveling). It has its own website and
+> Android app, and no party relay yet: parties and alerts stay off until `RELAY_URL` in `src/config.ts` is set.
+
 A daily challenge for up to 10 friends, 20+ pushups and 30+ ab reps every day, and a training plan for everyone's own
 fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a coach that talks, and streaks.
 **Players need no account, and nothing costs money.**
@@ -85,7 +88,7 @@ Works offline; your stats are shared again once you're back online.
 ## Install
 
 ### Android (8 or newer)
-1. Download the app: https://github.com/Shadow-Steel/Duo-Leveling/releases/latest/download/duo-leveling.apk and open it.
+1. Download the app: https://github.com/RabbitJunk25/Duo-Leveling/releases/latest/download/duo-leveling.apk and open it.
    If asked, allow your browser to "install unknown apps".
 2. Open Duo Leveling, enter your name, choose **Create party**, and send the party code to your friends.
 3. On the Today tab tap **Turn on alerts**. Your browser opens; allow notifications there.
@@ -93,7 +96,7 @@ Works offline; your stats are shared again once you're back online.
 That was the only download: from then on the app updates itself (see below).
 
 ### iPhone (iOS 16.4 or newer)
-1. Open https://shadow-steel.github.io/Duo-Leveling/ in **Safari**.
+1. Open https://rabbitjunk25.github.io/Duo-Leveling/ in **Safari**.
 2. Tap **Share** (square with an arrow) > **Add to Home Screen**, then open **Duo Leveling from the new icon**.
 3. Enter your name, choose **Join with code**, and type your friend's party code.
 4. On the Today tab tap **Turn on alerts** and allow notifications.

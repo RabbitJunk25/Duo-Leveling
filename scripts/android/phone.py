@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from xml.etree import ElementTree
 
-APP = 'com.duoleveling.app'
+APP = 'com.rabbitjunk25.duoleveling'
 SCREENS = Path('screens')
 SCREENS.mkdir(exist_ok=True)
 TABS = 2095  # where the bar with the tabs starts

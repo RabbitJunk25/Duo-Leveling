@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { GlowButton, Label, pad2, Stepper, SystemWindow } from '../components/ui';
-import { MAX_MEMBERS } from '../config';
+import { MAX_MEMBERS, RELAY_URL } from '../config';
 import { CODE_LENGTH, normalizeCode } from '../ids';
 import { colors, display } from '../theme';
 import { AB_EXERCISES, AbExercise } from '../types';
@@ -86,7 +86,7 @@ export function Onboarding({ app }: { app: AppModel }) {
   const [ab, setAb] = useState<AbExercise>('Sit-ups');
   const [hour, setHour] = useState(18);
   const [minute, setMinute] = useState(0);
-  const [mode, setMode] = useState<JoinMode>('create');
+  const [mode, setMode] = useState<JoinMode>(RELAY_URL ? 'create' : 'solo');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -9,10 +9,10 @@
     "backgroundColor": "#05070D",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.duoleveling.app"
+      "bundleIdentifier": "com.rabbitjunk25.duoleveling"
     },
     "android": {
-      "package": "com.duoleveling.app",
+      "package": "com.rabbitjunk25.duoleveling",
       "adaptiveIcon": {
         "backgroundColor": "#05070D",
         "foregroundImage": "./assets/android-icon-foreground.png",

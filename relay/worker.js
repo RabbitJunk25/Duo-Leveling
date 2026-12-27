@@ -206,7 +206,7 @@ export class Party extends DurableObject {
   async push(id, m, message) {
     try {
       const keys = await this.env.KEYS.getByName('keys').get();
-      const status = await sendPush(m.push.sub, { ...message, app: m.push.hour === undefined }, keys, 'https://shadow-steel.github.io/Duo-Leveling/');
+      const status = await sendPush(m.push.sub, { ...message, app: m.push.hour === undefined }, keys, 'https://rabbitjunk25.github.io/Duo-Leveling/');
       if (status === 404 || status === 410) {
         // Read again: a sync may have saved newer data meanwhile.
         const now = (await this.ctx.storage.get(`m:${id}`)) ?? m;
