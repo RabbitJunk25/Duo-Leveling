@@ -7,7 +7,9 @@
     <meta name="theme-color" content="#0A1120" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <!-- "default": a solid status bar in the colour of the theme (theme-color, or the background of the page). iPhones read
+         this only when the app is added to the Home Screen, so an icon from before keeps its black bar. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Duo Leveling" />
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -37,7 +39,7 @@
       html[data-theme='oled'] #bar-blur { -webkit-backdrop-filter: blur(5px) !important; backdrop-filter: blur(5px) !important; }
     </style>
     <style id="expo-reset">
-      /* Fill the whole screen. The status bar is opaque ("black"): with the translucent style,
+      /* Fill the whole screen. The status bar is opaque ("default"): with the translucent style,
          iOS 26 Home Screen apps start one status bar short and leave a strip at the bottom
          (WebKit bug 301108); the min-height below covers icons added with that style. Never give
          the page 100vh: with an opaque status bar that is taller than the visible area (WebKit bug
