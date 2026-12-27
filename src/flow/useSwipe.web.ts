@@ -2,7 +2,8 @@ import { ComponentRef, RefObject, useEffect, useLayoutEffect, useRef } from 'rea
 import type { View, ViewStyle } from 'react-native';
 import type { Swipe } from './useSwipe';
 
-const EDGE = 24; // px at the sides of the screen, where iPhones have their own swipe to go back
+// px at the sides of the screen, where iPhones have their own swipe to go back. Android keeps its own edges to itself.
+const EDGE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 24 : 0;
 const GAP = 14; // px between two cards
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +37,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
     const track = ref.current as unknown as HTMLElement | null;
     if (!track) return;
     const root = document.documentElement.style;
-    let start: { x: number; y: number } | null = null;
+    let start: { x: number; y: number; t: number; from: number } | null = null;
     let swiping = false;
     let peek: number | null = null;
     let dx = 0;
@@ -115,20 +116,22 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       finish?.(); // swiping on before the last card has landed
       const { clientX: x, clientY: y } = e.touches[0];
       if (x < EDGE || x > window.innerWidth - EDGE || taken(e.target, track.parentElement!)) return;
-      start = { x, y };
+      start = { x, y, t: e.timeStamp, from: x };
       follow(e.target as HTMLElement);
       last = { x, t: e.timeStamp };
       speed = 0;
     };
+    let seen: Event | null = null; // one event can arrive twice: at the element and at the frame
     const move = (e: TouchEvent) => {
-      if (!start) return;
+      if (!start || e === seen) return;
+      seen = e;
       const at = e.touches[0].clientX;
       const x = at - start.x;
       const y = e.touches[0].clientY - start.y;
       if (!swiping) {
         if (Math.abs(x) < 10 && Math.abs(y) < 10) return;
         // Up or down belongs to the page, which scrolls.
-        if (Math.abs(x) < Math.abs(y) * 1.4) {
+        if (Math.abs(x) < Math.abs(y) * 1.1) {
           start = null;
           return;
         }
@@ -150,7 +153,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       draw(there ? Math.max(-step(), Math.min(step(), moved)) : moved * 0.2); // nothing on that side: give way only a little
     };
     const up = (e: TouchEvent) => {
-      const was = swiping;
+      const was = swiping && start;
       start = null;
       swiping = false;
       if (!was) return;
@@ -160,7 +163,9 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       const to = now.current.at + side;
       const there = to >= 0 && to < now.current.count;
       const onwards = -side * speed; // above 0 in the direction of the swipe
-      const go = there && e.type !== 'touchcancel' && onwards > -0.2 && (Math.abs(dx) > step() * 0.35 || onwards > 0.3);
+      const whole = Math.abs(last.x - was.from); // with the first bit, before it was clear that this is a swipe
+      const flick = whole > 45 && whole / Math.max(1, e.timeStamp - was.t) > 0.25;
+      const go = there && e.type !== 'touchcancel' && onwards > -0.15 && (Math.abs(dx) > step() * 0.25 || onwards > 0.3 || flick);
       if (reducedMotion()) {
         rest();
         if (go) now.current.onChange(to);
@@ -171,10 +176,17 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
     // The frame around the cards stays where it is, so it feels every touch, also while they slide.
     const frameBox = track.parentElement!;
     frameBox.addEventListener('touchstart', down, { passive: true });
+    // Chrome looks at the first touch whether anyone may want to stop its own scrolling, so this one is always here.
+    frameBox.addEventListener('touchmove', move, { passive: false });
+    frameBox.addEventListener('touchend', up);
+    frameBox.addEventListener('touchcancel', up);
     return () => {
       rest();
       follow(null);
       frameBox.removeEventListener('touchstart', down);
+      frameBox.removeEventListener('touchmove', move);
+      frameBox.removeEventListener('touchend', up);
+      frameBox.removeEventListener('touchcancel', up);
     };
   }, [ref]);
 }

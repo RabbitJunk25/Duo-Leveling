@@ -188,7 +188,7 @@ function TabPages({
   const at = TABS.findIndex((t) => t.key === tab);
   useSwipe(track, { at, count: TABS.length, onPeek: setPeek, onChange: (to) => onChange(TABS[to].key) });
   return (
-    <View style={styles.pages}>
+    <View style={styles.pages} id="tabs">
       <View ref={track} style={styles.fill}>
         {TABS.map(({ key }, i) =>
           i === at || i === peek ? (
