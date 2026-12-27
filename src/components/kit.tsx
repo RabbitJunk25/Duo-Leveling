@@ -16,7 +16,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { cardRing, colors, display, displayBold } from '../theme';
+import { colors, display, displayBold } from '../theme';
 import { Icon, IconName } from './icons';
 import { TAB_BAR_ROOM } from './TabBar';
 
@@ -547,7 +547,7 @@ const s = StyleSheet.create({
   headTitle: { flex: 1, color: colors.text, fontFamily: display, fontSize: 19, lineHeight: 24 },
   sheetBody: { flexGrow: 1, paddingHorizontal: 16, paddingBottom: 20 },
   footer: { marginTop: 'auto', paddingTop: 20 },
-  card: { backgroundColor: colors.card, borderRadius: 16, padding: 16, marginTop: 12, ...cardRing },
+  card: { backgroundColor: colors.card, borderRadius: 16, padding: 16, marginTop: 12 },
   pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
   section: {
     flexDirection: 'row',
@@ -631,7 +631,6 @@ const s = StyleSheet.create({
     borderWidth: 2,
     borderColor: 'transparent',
     backgroundColor: colors.card,
-    ...cardRing,
   },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.tick },
   input: {

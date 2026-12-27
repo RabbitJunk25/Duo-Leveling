@@ -17,7 +17,7 @@ export function ThemeCard() {
         <View style={{ flex: 1 }}>
           <Text style={s.name}>{oled ? 'OLED mode' : 'Dark mode'}</Text>
           <Text style={s.detail}>
-            {oled ? 'Pure black with neon blue outlines' : 'Switch on for OLED mode, in pure black'}
+            {oled ? 'Pure black with dark grey cards' : 'Switch on for OLED mode, in pure black'}
           </Text>
         </View>
         <Switch

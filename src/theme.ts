@@ -42,12 +42,6 @@ export const colors = {
   stage: themed('stage', '#050914'), // behind training and celebrations
 };
 
-/** OLED mode draws a neon line around every card. Dark mode has none. */
-export const cardRing = web ? { boxShadow: 'var(--card-ring, none)' } : null;
-export const windowGlow = web ? { boxShadow: 'var(--window-glow, none)' } : null;
-/** The coloured brackets at the corners of a SystemWindow, which make way for that line. */
-export const brackets = web ? { opacity: 'var(--brackets, 1)' as unknown as number } : null;
-
 export type ThemeName = 'dark' | 'oled';
 /** The theme can be changed on the web version only. */
 export const canChangeTheme = web;

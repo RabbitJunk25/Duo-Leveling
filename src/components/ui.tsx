@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import React, { ReactNode, useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
 import { addDays, DayTotal, isCleared, parseDay, weekStart } from '../logic';
-import { brackets, colors, display, displayBold, rankColors, windowGlow } from '../theme';
+import { colors, display, displayBold, rankColors } from '../theme';
 
 /** The glowing blue "system window" panel used across the app. */
 export function SystemWindow({
@@ -275,13 +275,12 @@ const styles = StyleSheet.create({
   windowOuter: {
     borderWidth: 1,
     borderColor: colors.windowEdge,
-    ...windowGlow,
     ...CUT,
     marginTop: 12,
     backgroundColor: colors.bg,
   },
   windowInner: { ...CUT, padding: 16 },
-  corner: { position: 'absolute', width: 18, height: 18, ...brackets },
+  corner: { position: 'absolute', width: 18, height: 18 },
   cornerTop: { left: -1, top: -1, borderLeftWidth: 2, borderTopWidth: 2, borderTopLeftRadius: 6 },
   cornerBottom: { right: -1, bottom: -1, borderRightWidth: 2, borderBottomWidth: 2, borderBottomRightRadius: 6 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 12 },
