@@ -347,7 +347,7 @@ const s = StyleSheet.create({
     borderTopRightRadius: 5,
     borderBottomLeftRadius: 2,
     borderBottomRightRadius: 2,
-    backgroundColor: '#2C4577',
+    backgroundColor: colors.bar,
   },
   count: { color: colors.text, fontFamily: display, fontSize: 13 },
   axis: { color: colors.textDim, fontSize: 13 },

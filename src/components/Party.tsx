@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     minHeight: 50,
     paddingVertical: 6,
     borderTopWidth: 1,
-    borderColor: '#1b3560',
+    borderColor: colors.rule,
   },
   name: { color: colors.text, fontFamily: display, fontSize: 16 },
   state: { color: colors.textDim, fontSize: 13, marginTop: 1 },

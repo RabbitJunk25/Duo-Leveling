@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import React, { ReactNode, useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
 import { addDays, DayTotal, isCleared, parseDay, weekStart } from '../logic';
-import { colors, display, displayBold, rankColors } from '../theme';
+import { brackets, colors, display, displayBold, rankColors, windowGlow } from '../theme';
 
 /** The glowing blue "system window" panel used across the app. */
 export function SystemWindow({
@@ -22,7 +22,7 @@ export function SystemWindow({
   return (
     <View style={[styles.windowOuter, style]}>
       <LinearGradient
-        colors={['#17315F', '#0F1C38']}
+        colors={[colors.windowTop, colors.windowEnd]}
         locations={[0, 0.65]}
         start={{ x: 0, y: 0 }}
         end={{ x: 0.35, y: 1 }}
@@ -274,13 +274,14 @@ const CUT = { borderTopLeftRadius: 6, borderTopRightRadius: 16, borderBottomRigh
 const styles = StyleSheet.create({
   windowOuter: {
     borderWidth: 1,
-    borderColor: 'rgba(59, 120, 194, 0.4)',
+    borderColor: colors.windowEdge,
+    ...windowGlow,
     ...CUT,
     marginTop: 12,
     backgroundColor: colors.bg,
   },
   windowInner: { ...CUT, padding: 16 },
-  corner: { position: 'absolute', width: 18, height: 18 },
+  corner: { position: 'absolute', width: 18, height: 18, ...brackets },
   cornerTop: { left: -1, top: -1, borderLeftWidth: 2, borderTopWidth: 2, borderTopLeftRadius: 6 },
   cornerBottom: { right: -1, bottom: -1, borderRightWidth: 2, borderBottomWidth: 2, borderBottomRightRadius: 6 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 12 },

@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
   mask: { height: 122, marginHorizontal: -8, marginTop: -4 },
   hello: { color: colors.text, fontSize: 17, lineHeight: 24, marginTop: 10, textAlign: 'center' },
   say: {
-    backgroundColor: '#132c56',
+    backgroundColor: colors.bubble,
     paddingVertical: 10,
     paddingHorizontal: 13,
     borderRadius: 12,

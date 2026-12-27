@@ -120,7 +120,7 @@ const s = StyleSheet.create({
     width: 64,
     height: 60,
     borderRadius: 10,
-    backgroundColor: '#1A2D54',
+    backgroundColor: colors.tile,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',

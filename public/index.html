@@ -11,6 +11,29 @@
     <meta name="apple-mobile-web-app-title" content="Duo Leveling" />
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <script>
+      // OLED mode, chosen in Settings (src/theme.ts): set before anything is drawn, so the other theme never flashes by.
+      try {
+        if (localStorage.getItem('duo.theme') === 'oled') {
+          document.documentElement.dataset.theme = 'oled';
+          document.querySelector('meta[name=theme-color]').content = '#000000';
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      /* What OLED mode changes. Dark mode is the values in src/theme.ts, which hold as long as these are not set. */
+      html[data-theme='oled'] {
+        --bg: #000000; --bg-alt: #000000; --stage: #000000;
+        --card: #151517; --window-top: #151517; --window-end: #151517; --panel: rgba(21, 21, 23, 0.94);
+        --raised: #242427; --button: #1C1C1F; --tile: #242427; --bubble: #242427; --inset: #0A0A0B;
+        --guide-top: #151517; --guide-mid: #2A2A2E;
+        --edge: #3C3C41; --line: #3C3C41; --rule: rgba(255, 255, 255, 0.1); --tick: #6A6A70; --bar: #46464C;
+        --picked: #0B4F78;
+        --window-edge: #14B4FF; --brackets: 0;
+        --window-glow: 0 0 10px rgba(20, 180, 255, 0.3);
+        --card-ring: 0 0 0 1px #14B4FF, 0 0 10px rgba(20, 180, 255, 0.3);
+      }
+    </style>
     <style id="expo-reset">
       /* Fill the whole screen. The status bar is opaque ("black"): with the translucent style,
          iOS 26 Home Screen apps start one status bar short and leave a strip at the bottom
@@ -18,7 +41,7 @@
          the page 100vh: with an opaque status bar that is taller than the visible area (WebKit bug
          316008), so the whole app can slide up or down. The root is pinned to all four edges and
          pads itself for the rounded corners and home indicator. */
-      html, body { margin: 0; padding: 0; height: 100%; background: #0A1120; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+      html, body { margin: 0; padding: 0; height: 100%; background: var(--bg, #0A1120); overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
       @media (display-mode: standalone) {
         html { min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); }
       }
@@ -30,7 +53,7 @@
       #tabs, #tabs * { touch-action: pan-y; }
       #root {
         position: fixed; top: 0; right: 0; bottom: 0; left: 0;
-        display: flex; flex-direction: column; background: #0A1120; /* the tabs run on behind the bottom padding, see src/components/TabBar.tsx */
+        display: flex; flex-direction: column; background: var(--bg, #0A1120); /* the tabs run on behind the bottom padding, see src/components/TabBar.tsx */
         box-sizing: border-box;
         padding-top: env(safe-area-inset-top);
         padding-bottom: env(safe-area-inset-bottom);

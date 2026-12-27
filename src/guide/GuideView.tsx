@@ -40,7 +40,7 @@ export function GuideView({ id, compare }: { id: ExerciseId; compare?: boolean }
         accessibilityRole="image"
         accessibilityLabel={wrong ? `The common mistake: ${e.mistake}` : `${e.name}, shown by a moving figure`}
       >
-        <LinearGradient colors={['#152848', '#1D3565', '#0A1120']} locations={[0, 0.42, 1]} style={StyleSheet.absoluteFill} />
+        <LinearGradient colors={[colors.guideTop, colors.guideMid, colors.bg]} locations={[0, 0.42, 1]} style={StyleSheet.absoluteFill} />
         {works ? null : <Image source={(wrong ? MISTAKES : STILLS)[id]} style={s.still} resizeMode="contain" />}
         {covered || !moving ? null : (
           <View style={StyleSheet.absoluteFill}>

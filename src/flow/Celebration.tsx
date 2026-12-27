@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     ...OUTLINE,
   },
   days: { color: colors.text, fontFamily: displayBold, fontSize: 64, textAlign: 'center', ...OUTLINE },
-  button: { width: 200, marginTop: 8, backgroundColor: '#0f2547' },
+  button: { width: 200, marginTop: 8, backgroundColor: colors.button },
   medals: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, marginVertical: 18 },
   medalName: { color: colors.text, fontFamily: displayBold, fontSize: 15, textAlign: 'center', marginTop: 6 },
 });

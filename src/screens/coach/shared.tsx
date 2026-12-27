@@ -56,7 +56,7 @@ export const coachStyles = StyleSheet.create({
     gap: 10,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderColor: '#1b3560',
+    borderColor: colors.rule,
   },
   itemTitle: { color: colors.text, fontFamily: display, fontSize: 16, lineHeight: 21 },
 });

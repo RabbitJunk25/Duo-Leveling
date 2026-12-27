@@ -406,7 +406,7 @@ function RoundButton({ label, name, onPress }: { label: string; name: string; on
 const OUTLINE = { textShadowColor: '#050914', textShadowRadius: 10, textShadowOffset: { width: 0, height: 0 } };
 
 const styles = StyleSheet.create({
-  blank: { ...StyleSheet.absoluteFill, backgroundColor: '#050914' },
+  blank: { ...StyleSheet.absoluteFill, backgroundColor: colors.stage },
   countScreen: { alignItems: 'center', justifyContent: 'center', padding: 24 },
   column: { flex: 1, alignItems: 'center', paddingHorizontal: 16 },
   title: { color: colors.text, fontFamily: displayBold, fontSize: 28, textAlign: 'center', ...OUTLINE },
@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.glow,
-    backgroundColor: '#0f2547',
+    backgroundColor: colors.button,
     alignItems: 'center',
     justifyContent: 'center',
   },

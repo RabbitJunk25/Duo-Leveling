@@ -554,7 +554,7 @@ const s = StyleSheet.create({
   huge: { color: colors.text, fontFamily: displayBold, fontSize: 76, lineHeight: 88, fontVariant: ['tabular-nums'] },
   part: { fontFamily: displayBold, fontSize: 26, lineHeight: 32 },
   parts: { flexDirection: 'row', alignItems: 'flex-end', gap: 3, height: 64 },
-  bar: { height: '34%', borderRadius: 3, backgroundColor: '#2C4577' },
+  bar: { height: '34%', borderRadius: 3, backgroundColor: colors.bar },
   barNow: { borderWidth: 2, borderColor: '#fff' },
   row: { flexDirection: 'row', gap: 10 },
   third: { flex: 1, marginTop: 0, paddingHorizontal: 6 },

@@ -175,7 +175,7 @@ const s = StyleSheet.create({
   },
   sideways: { marginHorizontal: -16, marginTop: 12, flexGrow: 0 },
   tile: { width: 92, padding: 6, gap: 6, borderRadius: 12, backgroundColor: colors.card, alignItems: 'center' },
-  picture: { width: 80, height: 60, borderRadius: 10, overflow: 'hidden', backgroundColor: '#1A2D54' },
+  picture: { width: 80, height: 60, borderRadius: 10, overflow: 'hidden', backgroundColor: colors.tile },
   tileText: { color: colors.text, fontSize: 13, fontWeight: '500', textAlign: 'center' },
   remove: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 20, marginTop: 14 },
   removeText: { color: colors.danger, fontSize: 15, fontWeight: '600' },

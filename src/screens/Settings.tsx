@@ -2,6 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import React, { useState } from 'react';
 import { Platform, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinkCard, Sheet } from '../components/kit';
+import { ThemeCard } from '../components/ThemeCard';
 import { GlowButton, Label, pad2, Stepper, SystemWindow } from '../components/ui';
 import { PushCard } from '../components/PushCard';
 import { MAX_MEMBERS } from '../config';
@@ -85,6 +86,8 @@ export function Settings({ app, update }: { app: AppModel; update: AppUpdate }) 
         detail={brand ? `${BRANDS[brand].name}, connected` : 'Not connected'}
         onPress={() => open({ kind: 'watch' })}
       />
+      <ThemeCard />
+
       <SystemWindow title="Daily reminder">
         <View style={styles.timeRow}>
           <Stepper value={hour} onChange={setHour} min={0} max={23} format={pad2} />

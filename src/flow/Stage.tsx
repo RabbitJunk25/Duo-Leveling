@@ -3,6 +3,7 @@ import { AccessibilityInfo, Animated, Platform, StyleSheet, View } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FxView } from '../fx/FxView';
 import { Aura, FxHandle, FxScene } from '../fx/types';
+import { colors } from '../theme';
 
 /** The art and layout were designed on a phone 384 points wide. */
 export interface Size {
@@ -103,5 +104,5 @@ export const AURA: Record<'water' | 'flame' | 'wind' | 'gold' | 'violet' | 'fire
 };
 
 const styles = StyleSheet.create({
-  stage: { ...StyleSheet.absoluteFill, backgroundColor: '#050914', overflow: 'hidden' },
+  stage: { ...StyleSheet.absoluteFill, backgroundColor: colors.stage, overflow: 'hidden' },
 });
