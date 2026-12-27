@@ -18,6 +18,7 @@ import {
 } from 'react-native';
 import { colors, display, displayBold } from '../theme';
 import { Icon, IconName } from './icons';
+import { TAB_BAR_ROOM } from './TabBar';
 
 // The parts that the tabs and full-screen pages are built from.
 
@@ -546,7 +547,7 @@ export const text = StyleSheet.create({
 } satisfies Record<string, TextStyle>);
 
 const s = StyleSheet.create({
-  page: { padding: 16, paddingTop: 20, paddingBottom: 32 },
+  page: { padding: 16, paddingTop: 20, paddingBottom: TAB_BAR_ROOM },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 },
   topTitle: { color: colors.text, fontFamily: display, fontSize: 26, lineHeight: 32 },
   sheet: { flex: 1, backgroundColor: colors.bg },

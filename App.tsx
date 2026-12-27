@@ -1,9 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
 import { ChakraPetch_600SemiBold, ChakraPetch_700Bold, useFonts } from '@expo-google-fonts/chakra-petch';
 import React, { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  BackHandler,
+  Platform,
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { Icon, iconFont } from './src/components/icons';
+import { iconFont } from './src/components/icons';
+import { bleed, TabBar } from './src/components/TabBar';
 import { Celebration } from './src/flow/Celebration';
 import { Arrival, Flow, FlowContext, SheetPage, Tab } from './src/flow/context';
 import { say } from './src/flow/speech';
@@ -17,7 +28,7 @@ import { Plan } from './src/screens/Plan';
 import { Progress } from './src/screens/Progress';
 import { Today } from './src/screens/Today';
 import { SheetView } from './src/sheets';
-import { colors, display } from './src/theme';
+import { colors } from './src/theme';
 import { useAppUpdate } from './src/updates';
 import { useApp } from './src/useApp';
 import { useGame } from './src/useGame';
@@ -98,7 +109,7 @@ export default function App() {
     body = (
       <FlowContext.Provider value={flow}>
         <View style={styles.fill} {...hidden(training || !!step)}>
-          <Layer flow={flow} under={sheets.length > 0}>
+          <Layer flow={flow} under={sheets.length > 0} style={covered || sheets.length > 0 ? null : bleed}>
             {update.state === 'ready' || update.state === 'install' ? (
               <Pressable style={styles.update} onPress={update.apply} accessibilityRole="button">
                 <Text style={styles.updateText}>
@@ -114,23 +125,7 @@ export default function App() {
               {tab === 'party' && <Party app={app} hit={arrival?.hit} />}
               {tab === 'progress' && <Progress app={app} />}
             </View>
-            <View style={styles.tabs} accessibilityRole="tablist">
-              {TABS.map((t) => {
-                const active = tab === t.key;
-                return (
-                  <Pressable
-                    key={t.key}
-                    style={styles.tab}
-                    onPress={() => go(t.key)}
-                    accessibilityRole="tab"
-                    accessibilityState={{ selected: active }}
-                  >
-                    <Icon name={t.key} size={24} color={active ? colors.glow : colors.textDim} />
-                    <Text style={[styles.tabLabel, active && { color: colors.glow }]}>{t.label}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <TabBar tabs={TABS} value={tab} onChange={go} />
           </Layer>
           {sheets.map(({ key, page }, i) => (
             <Layer key={key} flow={flow} under={i < sheets.length - 1} sheet>
@@ -171,10 +166,22 @@ const hidden = (under: boolean) =>
     : ({ importantForAccessibility: under ? 'no-hide-descendants' : 'auto' } as const);
 
 /** The tabs, or one full-screen page. Whatever is under another one keeps its state, but rests and can't be reached. */
-function Layer({ flow, under, sheet, children }: { flow: Flow; under: boolean; sheet?: boolean; children: ReactNode }) {
+function Layer({
+  flow,
+  under,
+  sheet,
+  style,
+  children,
+}: {
+  flow: Flow;
+  under: boolean;
+  sheet?: boolean;
+  style?: StyleProp<ViewStyle>;
+  children: ReactNode;
+}) {
   const value = useMemo(() => (under ? { ...flow, covered: true } : flow), [flow, under]);
   return (
-    <View style={sheet ? styles.sheet : styles.fill} {...hidden(under)}>
+    <View style={[sheet ? styles.sheet : styles.fill, style]} {...hidden(under)}>
       <FlowContext.Provider value={value}>{children}</FlowContext.Provider>
     </View>
   );
@@ -186,12 +193,4 @@ const styles = StyleSheet.create({
   sheet: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
   update: { backgroundColor: colors.success, paddingVertical: 12, paddingHorizontal: 16 },
   updateText: { color: colors.bg, fontSize: 15, fontWeight: '700', textAlign: 'center' },
-  tabs: {
-    flexDirection: 'row',
-    borderTopWidth: 1,
-    borderColor: colors.hair,
-    backgroundColor: colors.bgAlt,
-  },
-  tab: { flex: 1, alignItems: 'center', gap: 4, paddingTop: 9, paddingBottom: 8 },
-  tabLabel: { color: colors.textDim, fontFamily: display, fontSize: 12 },
 });
