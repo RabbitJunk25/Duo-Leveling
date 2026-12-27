@@ -19,6 +19,7 @@ import { Celebration } from './src/flow/Celebration';
 import { Arrival, Flow, FlowContext, SheetPage, Tab } from './src/flow/context';
 import { say } from './src/flow/speech';
 import { VoicePlayer } from './src/flow/VoicePlayer';
+import { SlideCard, SLIDES } from './src/flow/SlideCard';
 import { Tabs, TabsHandle } from './src/flow/Tabs';
 import { Train } from './src/flow/Train';
 import { alertsVisit } from './src/push';
@@ -32,13 +33,17 @@ import { useGame } from './src/useGame';
 
 const visit = alertsVisit();
 
+/** A page above the tabs. `leaving`: it was closed, but is still sliding away. */
+type Open = { key: number; page: SheetPage; leaving?: boolean };
+const slides = (page: SheetPage) => SLIDES && page.kind === 'settings';
+
 export default function App() {
   const app = useApp();
   const game = useGame(app);
   const update = useAppUpdate();
   const [fontsLoaded, fontError] = useFonts({ ChakraPetch_600SemiBold, ChakraPetch_700Bold, ...iconFont });
   const [training, setTraining] = useState(false);
-  const [sheets, setSheets] = useState<{ key: number; page: SheetPage }[]>([]);
+  const [sheets, setSheets] = useState<Open[]>([]);
   const nextKey = useRef(1);
   const step = training ? undefined : game.steps[0];
   const covered = training || !!step;
@@ -52,7 +57,18 @@ export default function App() {
     const key = nextKey.current++;
     setSheets((s) => [...s, { key, page }]);
   }, []);
-  const back = useCallback(() => setSheets((s) => s.slice(0, -1)), []);
+  const back = useCallback(
+    () =>
+      setSheets((s) => {
+        const top = s.findLast((x) => !x.leaving);
+        if (!top) return s;
+        return slides(top.page) ? s.map((x) => (x === top ? { ...x, leaving: true } : x)) : s.filter((x) => x !== top);
+      }),
+    [],
+  );
+  const gone = (key: number) => setSheets((s) => s.filter((x) => x.key !== key));
+  const shown = sheets.filter((x) => !x.leaving);
+  const hides = sheets.some((x) => !slides(x.page)); // the tabs can't be seen at all
   const healthy = app.fit.health === 'ok';
 
   const flow = useMemo<Flow>(
@@ -79,7 +95,7 @@ export default function App() {
   // the latest is asked first, so training and celebrations can answer before it does.
   const onBack = useRef<() => boolean>(() => false);
   onBack.current = () => {
-    if (sheets.length) back();
+    if (shown.length) back();
     else if (tabs.current && tabs.current.tab() !== 'today') go('today');
     else return false;
     return true;
@@ -97,7 +113,7 @@ export default function App() {
     body = (
       <FlowContext.Provider value={flow}>
         <View style={styles.fill} {...hidden(training || !!step)}>
-          <Layer flow={flow} under={sheets.length > 0} style={covered || sheets.length > 0 ? null : bleed}>
+          <Layer flow={flow} under={shown.length > 0} rests={hides} style={covered || hides ? null : bleed}>
             {update.state === 'ready' || update.state === 'install' ? (
               <Pressable style={styles.update} onPress={update.apply} accessibilityRole="button">
                 <Text style={styles.updateText}>
@@ -109,11 +125,21 @@ export default function App() {
             ) : null}
             <Tabs ref={tabs} app={app} />
           </Layer>
-          {sheets.map(({ key, page }, i) => (
-            <Layer key={key} flow={flow} under={i < sheets.length - 1} sheet>
-              <SheetView page={page} app={app} update={update} />
-            </Layer>
-          ))}
+          {sheets.map(({ key, page, leaving }) => {
+            const under = !leaving && key !== shown.at(-1)?.key;
+            const view = <SheetView page={page} app={app} update={update} />;
+            return slides(page) ? (
+              <SlideCard key={key} leaving={!!leaving} onGone={() => gone(key)}>
+                <Layer flow={flow} under={under || !!leaving} rests={under}>
+                  {view}
+                </Layer>
+              </SlideCard>
+            ) : (
+              <Layer key={key} flow={flow} under={under} sheet>
+                {view}
+              </Layer>
+            );
+          })}
         </View>
         {training ? (
           <Train
@@ -151,17 +177,19 @@ const hidden = (under: boolean) =>
 function Layer({
   flow,
   under,
+  rests = under,
   sheet,
   style,
   children,
 }: {
   flow: Flow;
   under: boolean;
+  rests?: boolean; // nothing of it can be seen, so its drawings can go
   sheet?: boolean;
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
 }) {
-  const value = useMemo(() => (under ? { ...flow, covered: true } : flow), [flow, under]);
+  const value = useMemo(() => (rests ? { ...flow, covered: true } : flow), [flow, rests]);
   return (
     <View style={[sheet ? styles.sheet : styles.fill, style]} {...hidden(under)}>
       <FlowContext.Provider value={value}>{children}</FlowContext.Provider>
