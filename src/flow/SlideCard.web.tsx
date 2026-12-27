@@ -64,10 +64,8 @@ const s = StyleSheet.create({
     ...css({
       paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       willChange: 'transform',
-      boxShadow: '-12px 0 36px rgba(0, 0, 0, 0.45), inset 1px 0 0 rgba(255, 255, 255, 0.08)',
+      boxShadow: '-12px 0 36px rgba(0, 0, 0, 0.45)',
     }),
-    borderTopLeftRadius: 28,
-    borderBottomLeftRadius: 28,
   },
-  page: { flex: 1, overflow: 'hidden', borderTopLeftRadius: 28 },
+  page: { flex: 1 },
 });

@@ -44,13 +44,13 @@ const s = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 12,
+    paddingTop: 7,
+    paddingBottom: 8,
     backgroundColor: colors.bg,
     borderBottomWidth: 1,
     borderColor: colors.hair,
   },
   menu: { marginRight: -11 }, // its lines end where the cards below do
-  title: { color: colors.text, fontFamily: display, fontSize: 26, lineHeight: 32 },
-  sub: { color: colors.textDim, fontSize: 14, lineHeight: 20 },
+  title: { color: colors.text, fontFamily: display, fontSize: 26, lineHeight: 30 },
+  sub: { color: colors.textDim, fontSize: 14, lineHeight: 18 },
 });
