@@ -31,7 +31,9 @@ export function TabHeader({ app, tab }: { app: AppModel; tab: Tab }) {
       {tab === 'plan' && app.fit.goals.length ? (
         <IconButton name="plus" label="New goal" onPress={() => open({ kind: 'wizard' })} />
       ) : null}
-      <IconButton name="gear" label="Settings" onPress={() => open({ kind: 'settings' })} />
+      <View style={s.menu}>
+        <IconButton name="menu" label="Settings" plain size={28} color={colors.text} onPress={() => open({ kind: 'settings' })} />
+      </View>
     </View>
   );
 }
@@ -48,6 +50,7 @@ const s = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: colors.hair,
   },
+  menu: { marginRight: -11 }, // its lines end where the cards below do
   title: { color: colors.text, fontFamily: display, fontSize: 26, lineHeight: 32 },
   sub: { color: colors.textDim, fontSize: 14, lineHeight: 20 },
 });
