@@ -1,6 +1,5 @@
 import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { colors, display } from '../theme';
 import { Icon, IconName } from './icons';
 
 const WEB = Platform.OS === 'web';
@@ -10,7 +9,10 @@ const wants = (query: string) => WEB && typeof matchMedia === 'function' && matc
 const web = (style: object) => (WEB ? (style as ViewStyle) : null);
 
 const HEIGHT = 64;
-const LIT = '#B4E6FF'; // the app's blue, lighter so it also reads with a blue button behind the glass
+// Apple's dark mode: neutral greys, white labels, and the brighter system blue, which still reads over the app's blue buttons.
+const LIT = '#409CFF';
+const LABEL = '#FFFFFF';
+const GREY = '#1C1C1E';
 const HOME = 'env(safe-area-inset-bottom, 0px)'; // the strip with an iPhone's home indicator
 /** How much room a page leaves at its end, so its last card can be scrolled clear of the bar. */
 export const TAB_BAR_ROOM = (WEB ? `calc(${HEIGHT + 44}px + ${HOME})` : HEIGHT + 44) as number;
@@ -62,7 +64,7 @@ export function TabBar<T extends IconName>({
               accessibilityRole="tab"
               accessibilityState={{ selected: active }}
             >
-              <Icon name={t.key} size={24} color={active ? LIT : colors.text} />
+              <Icon name={t.key} size={24} color={active ? LIT : LABEL} />
               <Text style={[s.label, active && { color: LIT }]} numberOfLines={1}>
                 {t.label}
               </Text>
@@ -79,19 +81,19 @@ const BLUR = 'blur(14px) saturate(170%)';
 const blur = web({ backdropFilter: BLUR, WebkitBackdropFilter: BLUR });
 const shine = web({
   backgroundImage:
-    'linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 38%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0.08) 100%)',
+    'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0.08) 100%)',
   borderRadius: HEIGHT / 2,
   boxShadow: [
     'inset 0 1px 0.5px rgba(255,255,255,0.5)',
     'inset 0 -1px 0.5px rgba(255,255,255,0.18)',
     'inset 1px 0 0.5px rgba(255,255,255,0.14)',
     'inset -1px 0 0.5px rgba(255,255,255,0.14)',
-    'inset 0 0 14px rgba(190,220,255,0.08)',
+    'inset 0 0 14px rgba(255,255,255,0.05)',
   ].join(', '),
 });
 const shade = web({ boxShadow: '0 10px 30px rgba(0,0,0,0.42), 0 2px 8px rgba(0,0,0,0.3)' });
 const lens = web({
-  backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.17), rgba(255,255,255,0.05))',
+  backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03))',
   boxShadow: [
     'inset 0 1px 0.5px rgba(255,255,255,0.42)',
     'inset 0 -1px 0.5px rgba(255,255,255,0.14)',
@@ -111,11 +113,16 @@ const s = StyleSheet.create({
   },
   cut: { ...StyleSheet.absoluteFill, borderRadius: HEIGHT / 2, overflow: 'hidden' },
   blur: { position: 'absolute', top: -48, right: -48, bottom: -48, left: -48 },
-  tint: { backgroundColor: 'rgba(12, 22, 44, 0.52)' },
+  tint: { backgroundColor: 'rgba(28, 28, 30, 0.62)' },
   // Without the blur, letters behind the bar would run through its own.
-  solid: { backgroundColor: colors.raised },
+  solid: { backgroundColor: GREY },
   drop: { position: 'absolute', top: 5, bottom: 5, left: 0, paddingHorizontal: 5 },
-  lens: { flex: 1, borderRadius: HEIGHT / 2, backgroundColor: 'rgba(120, 190, 255, 0.10)' },
+  lens: { flex: 1, borderRadius: HEIGHT / 2, backgroundColor: 'rgba(58, 58, 60, 0.6)' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4 },
-  label: { color: colors.text, fontFamily: display, fontSize: 12 },
+  label: {
+    color: LABEL,
+    fontFamily: WEB ? '-apple-system, BlinkMacSystemFont, system-ui, sans-serif' : undefined,
+    fontSize: 11,
+    fontWeight: '600',
+  },
 });
