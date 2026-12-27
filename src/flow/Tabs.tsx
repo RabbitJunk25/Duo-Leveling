@@ -9,7 +9,7 @@ import { Today } from '../screens/Today';
 import { colors } from '../theme';
 import type { AppModel } from '../useApp';
 import type { Arrival, Tab } from './context';
-import { cardStyle, trackStyle, useSwipe } from './useSwipe';
+import { pageStyle, trackStyle, useSwipe } from './useSwipe';
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'today', label: 'Today' },
@@ -65,7 +65,7 @@ export function Tabs({ app, ref }: { app: AppModel; ref: React.Ref<TabsHandle> }
         <View ref={track} style={[s.fill, trackStyle]}>
           {TABS.map(({ key }, i) =>
             i === at || made.includes(i) ? (
-              <View key={key} style={[s.card, cardStyle(i - at)]} {...(Platform.OS === 'web' ? { inert: i !== at } : null)}>
+              <View key={key} style={[s.page, pageStyle(i - at)]} {...(Platform.OS === 'web' ? { inert: i !== at } : null)}>
                 <TabPage tab={key} app={app} arrival={i === at ? arrival : null} />
               </View>
             ) : null,
@@ -79,6 +79,6 @@ export function Tabs({ app, ref }: { app: AppModel; ref: React.Ref<TabsHandle> }
 
 const s = StyleSheet.create({
   fill: { flex: 1 },
-  pages: { flex: 1, overflow: 'hidden', backgroundColor: '#04070E' },
-  card: { ...StyleSheet.absoluteFill, overflow: 'hidden', backgroundColor: colors.bg },
+  pages: { flex: 1, overflow: 'hidden', backgroundColor: colors.bg },
+  page: { ...StyleSheet.absoluteFill, overflow: 'hidden', backgroundColor: colors.bg },
 });

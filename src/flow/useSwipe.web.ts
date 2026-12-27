@@ -3,14 +3,11 @@ import type { View, ViewStyle } from 'react-native';
 import { rest as drawings } from '../fx/rest';
 import type { Swipe } from './useSwipe';
 
-// To stay smooth, a swipe only moves whole layers: the row of cards, the cards and the highlight in the bar. That needs no
+// To stay smooth, a swipe only moves whole layers: the row of pages and the highlight in the bar. That needs no
 // new layout, styles or painting. So nothing here may use CSS variables on a parent or change a size on every frame.
 
 // px at the sides of the screen, where iPhones have their own swipe to go back. Android keeps its own edges to itself.
 const EDGE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 24 : 0;
-const GAP = 14; // px between two cards
-const SHRINK = 0.04;
-const ROUND = '28px';
 const STEPS = 14; // of the last bit, after the finger has let go
 
 export const BAR_LENS = 'tab-lens'; // the id of the highlight in the bar
@@ -29,17 +26,17 @@ function taken(from: EventTarget | null, page: HTMLElement) {
 
 const css = (style: object) => style as unknown as ViewStyle;
 /** Where a page lies: 0 for the open one, -1 and 1 for the ones beside it. */
-export const cardStyle = (side: number) =>
-  css({ translate: `calc(${side} * (100% + ${GAP}px))`, willChange: 'transform', contain: 'strict', transition: 'border-radius 140ms' });
+export const pageStyle = (side: number) =>
+  css({ translate: `${side * 100}%`, willChange: 'transform', contain: 'strict' });
 export const trackStyle = css({ willChange: 'transform' });
 
-/** Swipe left or right anywhere on the page: it slides out as a card, and the tab beside it slides in. */
+/** Swipe left or right anywhere on the page: it slides out, and the tab beside it slides in. */
 export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe: Swipe) {
   const now = useRef(swipe);
   now.current = swipe;
   const landed = useRef(() => {});
 
-  // The card that slid in is now the open tab, and lies where the old one was: nothing seems to move.
+  // The page that slid in is now the open tab, and lies where the old one was: nothing seems to move.
   useLayoutEffect(() => landed.current(), [swipe.at]);
 
   useEffect(() => {
@@ -47,36 +44,27 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
     if (!track) return;
     let start: { x: number; y: number; t: number; from: number } | null = null;
     let swiping = false;
-    let moving = false; // the cards are loose: from the first bit of a swipe until they lie still
+    let moving = false; // the pages are loose: from the first bit of a swipe until they lie still
     let step = 0; // px from one tab to the next
     let dx = 0;
     let last = { x: 0, t: 0 };
     let speed = 0; // px a millisecond
     let running: Animation[] = [];
-    let finish: (() => void) | null = null; // set while the cards slide on by themselves
-    let cards: HTMLElement[] = [];
+    let finish: (() => void) | null = null; // set while the pages slide on by themselves
     let lens: HTMLElement | null = null;
 
-    const scaleAt = (x: number) => 1 - SHRINK * Math.min(1, Math.min(Math.abs(x), Math.abs(step - Math.abs(x))) / (step * 0.16));
     const trackAt = (x: number) => `translate3d(${x}px, 0, 0)`;
     const lensAt = (x: number) => `${(-x / step) * 100}% 0`;
 
     const loosen = () => {
       moving = true;
       drawings.sliding = true;
-      step = track.clientWidth + GAP;
+      step = track.clientWidth;
       lens = document.getElementById(BAR_LENS);
     };
     const draw = (x: number) => {
       dx = x;
-      // The cards can change on the way: the next one may only just have been drawn.
-      if (cards.length !== track.children.length) {
-        cards = [...track.children] as HTMLElement[];
-        for (const c of cards) c.style.borderRadius = ROUND;
-      }
       track.style.transform = trackAt(x);
-      const scale = scaleAt(x);
-      for (const c of cards) c.style.transform = `scale(${scale})`;
       if (lens) lens.style.translate = lensAt(x);
     };
     const halt = () => {
@@ -93,11 +81,6 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       moving = false;
       drawings.sliding = false;
       track.style.transform = '';
-      for (const c of [...track.children] as HTMLElement[]) {
-        c.style.transform = '';
-        c.style.borderRadius = '';
-      }
-      cards = [];
       if (lens) {
         // The bar has marked the new tab by now. The highlight is there already, so it must not travel again.
         const { transition } = lens.style;
@@ -109,7 +92,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
     };
     landed.current = rest;
 
-    /** Lets the cards slide on from where the finger left them, at the speed it had. The browser moves them by itself. */
+    /** Lets the pages slide on from where the finger left them, at the speed it had. The browser moves them by itself. */
     const slide = (to: number, done: () => void) => {
       const from = dx;
       const ms = Math.max(140, Math.min(260, (Math.abs(to - from) / Math.max(Math.abs(speed), 1.1)) * 1.2));
@@ -118,7 +101,6 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
         if (el) running.push(el.animate(frames, { duration: ms, fill: 'forwards' }));
       };
       run(track, path.map((x) => ({ transform: trackAt(x) })));
-      for (const c of cards) run(c, path.map((x) => ({ transform: `scale(${scaleAt(x)})` })));
       run(lens, path.map((x) => ({ translate: lensAt(x) })));
       finish = () => {
         finish = null;
@@ -145,7 +127,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       }
       start = null;
       if (e.touches.length > 1) return;
-      finish?.(); // swiping on before the last card has landed
+      finish?.(); // swiping on before the last page has landed
       const { clientX: x, clientY: y } = e.touches[0];
       if (x < EDGE || x > window.innerWidth - EDGE || taken(e.target, track.parentElement!)) return;
       start = { x, y, t: e.timeStamp, from: x };
@@ -209,7 +191,7 @@ export function useSwipe(ref: RefObject<ComponentRef<typeof View> | null>, swipe
       else slide(0, rest);
     };
 
-    // The frame around the cards stays where it is, so it feels every touch, also while they slide.
+    // The frame around the pages stays where it is, so it feels every touch, also while they slide.
     const frameBox = track.parentElement!;
     frameBox.addEventListener('touchstart', down, { passive: true });
     // Chrome looks at the first touch whether anyone may want to stop its own scrolling, so this one is always here.
