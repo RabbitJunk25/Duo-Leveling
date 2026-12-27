@@ -84,7 +84,7 @@ export function WatchSheet({ app }: { app: AppModel }) {
           {iphone ? <PasteCard app={app} /> : null}
         </>
       ) : iphone && !canOpenShortcuts() ? (
-        <Note bad>A watch can only connect in the Android app or on an iPhone, not in this browser.</Note>
+        <Note bad>A watch can only connect on an iPhone, not in this browser.</Note>
       ) : null}
 
       <Card style={{ paddingVertical: 4 }}>

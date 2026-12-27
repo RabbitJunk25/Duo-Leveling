@@ -1,7 +1,7 @@
 # Duo Leveling
 
-> A separate version of [Shadow-Steel/Duo-Leveling](https://github.com/Shadow-Steel/Duo-Leveling). It has its own website and
-> Android app, and shares the original's party relay, so players of both versions can be in one party.
+> A separate version of [Shadow-Steel/Duo-Leveling](https://github.com/Shadow-Steel/Duo-Leveling). It has its own website,
+> no Android app, and shares the original's party relay, so players of both versions can be in one party.
 
 A daily challenge for up to 10 friends, 20+ pushups and 30+ ab reps every day, and a training plan for everyone's own
 fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a coach that talks, and streaks.
@@ -83,17 +83,12 @@ Works offline; your stats are shared again once you're back online.
   that the owner of this repository runs. The 10-character party code is the secret that keeps your party private.
 - The relay sends alerts as web push: to the iPhone's Home Screen app, and to the browser on Android. Android's reminder comes
   from the app itself, the iPhone's from the relay.
-- **GitHub** (this repository) builds the Android app and hosts the iPhone web version for free.
+- **GitHub** (this repository) builds and hosts the web version for free.
 
 ## Install
 
-### Android (8 or newer)
-1. Download the app: https://github.com/RabbitJunk25/Duo-Leveling/releases/latest/download/duo-leveling.apk and open it.
-   If asked, allow your browser to "install unknown apps".
-2. Open Duo Leveling, enter your name, choose **Create party**, and send the party code to your friends.
-3. On the Today tab tap **Turn on alerts**. Your browser opens; allow notifications there.
-
-That was the only download: from then on the app updates itself (see below).
+### Android
+Open https://rabbitjunk25.github.io/Duo-Leveling/ in **Chrome**. There is no app to download.
 
 ### iPhone (iOS 16.4 or newer)
 1. Open https://rabbitjunk25.github.io/Duo-Leveling/ in **Safari**.
@@ -106,10 +101,7 @@ That was the only download: from then on the app updates itself (see below).
 - A member who leaves, or whose phone is silent for 30 days, frees their place. After 7 silent days they no longer count for
   the party streak.
 - Deleting the app (or the Home Screen icon) erases that phone's history. Your party keeps your last summary.
-- Updating: push a change to `main` and GitHub rebuilds both versions (Actions tab). Both phones pick it up by
-  themselves: Android downloads it in the background and offers a restart, the iPhone gets it when the app is reopened.
-  Only a change to the native half (a new package, a new Expo version, the settings in `app.json`) needs the APK again;
-  the app then shows a download button.
+- Updating: push a change to `main` and GitHub rebuilds the web version (Actions tab). Phones get it when the app is reopened.
 
 ## For developers
 Expo SDK 58 / React Native, TypeScript. `npm install`, then `npx expo start`.
@@ -117,12 +109,9 @@ Expo SDK 58 / React Native, TypeScript. `npm install`, then `npx expo start`.
 The relay is one Worker with a Durable Object per party. Cloudflare deploys `relay/` on every push to `main`;
 `cd relay && npm install && npm test` runs it locally.
 `scripts/make-voice.py` and `scripts/make-lines.py` record the coach's words and sentences for Android.
-`.github/workflows/build.yml` builds the APK (expo prebuild + Gradle) and deploys the web build to GitHub Pages.
-The same workflow puts each version on Pages as a static [Expo update](https://docs.expo.dev/technical-specs/expo-updates-1/)
-(`scripts/make-update.mjs`). `runtimeVersion` in `app.config.js` decides which installs may take it.
+`.github/workflows/build.yml` deploys the web build to GitHub Pages. The code of the Android app is still here, but nothing builds it.
 `npm test` checks the goals, the weekly plan, recovery, the raid, the coach and what the app makes of a watch.
-`.github/workflows/check.yml` tests a pull request on Android emulators. One updates it over the air and plays a day. On the
-other `scripts/android/watch-app` stands in for a watch app, writes made-up numbers into Health Connect, and the app reads them.
+`.github/workflows/check.yml` checks the types, the tests and the web build of a pull request.
 `src/watch/health.ts` reads Health Connect, `src/watch/shortcut.ts` reads the pasted text and says how the shortcut is made.
 Once someone has made that shortcut on an iPhone, its iCloud link goes into `SHORTCUT_URL` there and nobody has to make it again.
 
