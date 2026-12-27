@@ -20,6 +20,7 @@ import { Arrival, Flow, FlowContext, SheetPage, Tab } from './src/flow/context';
 import { say } from './src/flow/speech';
 import { VoicePlayer } from './src/flow/VoicePlayer';
 import { Train } from './src/flow/Train';
+import { useSwipe } from './src/flow/useSwipe';
 import { alertsVisit } from './src/push';
 import { AlertsPage } from './src/screens/AlertsPage';
 import { Onboarding } from './src/screens/Onboarding';
@@ -119,12 +120,12 @@ export default function App() {
                 </Text>
               </Pressable>
             ) : null}
-            <View style={styles.fill}>
+            <TabPages tab={tab} onChange={go}>
               {tab === 'today' && <Today app={app} />}
               {tab === 'plan' && <Plan app={app} note={arrival?.note} />}
               {tab === 'party' && <Party app={app} hit={arrival?.hit} />}
               {tab === 'progress' && <Progress app={app} />}
-            </View>
+            </TabPages>
             <TabBar tabs={TABS} value={tab} onChange={go} />
           </Layer>
           {sheets.map(({ key, page }, i) => (
@@ -165,6 +166,20 @@ const hidden = (under: boolean) =>
     ? { inert: under }
     : ({ importantForAccessibility: under ? 'no-hide-descendants' : 'auto' } as const);
 
+/** The tab that is open. Swiping sideways opens the one beside it. */
+function TabPages({ tab, onChange, children }: { tab: Tab; onChange: (to: Tab) => void; children: ReactNode }) {
+  const page = useRef<React.ComponentRef<typeof View>>(null);
+  const at = TABS.findIndex((t) => t.key === tab);
+  useSwipe(page, at, TABS.length, (to) => onChange(TABS[to].key));
+  return (
+    <View style={styles.pages}>
+      <View ref={page} style={styles.fill}>
+        {children}
+      </View>
+    </View>
+  );
+}
+
 /** The tabs, or one full-screen page. Whatever is under another one keeps its state, but rests and can't be reached. */
 function Layer({
   flow,
@@ -190,6 +205,7 @@ function Layer({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   fill: { flex: 1 },
+  pages: { flex: 1, overflow: 'hidden' },
   sheet: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
   update: { backgroundColor: colors.success, paddingVertical: 12, paddingHorizontal: 16 },
   updateText: { color: colors.bg, fontSize: 15, fontWeight: '700', textAlign: 'center' },
