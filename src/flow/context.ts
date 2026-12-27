@@ -3,7 +3,7 @@ import type { ExerciseId } from '../fit/exercises';
 import type { Brand } from '../watch/data';
 import type { Game } from '../useGame';
 
-export type Tab = 'today' | 'plan' | 'guides' | 'party' | 'progress';
+export type Tab = 'today' | 'plan' | 'party' | 'progress';
 export type CoachPage = 'Today' | 'Body' | 'Injury';
 
 /** Full-screen pages above the tabs. `day` is a weekday, 0 is Monday. */

@@ -9,7 +9,7 @@ fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a
 
 ## What it does
 
-Five tabs: Today, Plan, Guides, Party and Progress. The Coach and Settings are the two buttons at the top of Today.
+Four tabs: Today, Plan, Party and Progress. The Coach and Settings are the two buttons at the top of Today.
 
 ### The daily quest
 - **Daily reminder** at the time each person picks (change it in Settings).
@@ -27,7 +27,7 @@ Five tabs: Today, Plan, Guides, Party and Progress. The Coach and Settings are t
   under 18, and no unhealthy targets.
 - **A week built around them**: choose your training days, the minutes you have and where you train. Say which equipment
   and weights you own at each place, and the plan only uses those. Swap any exercise, also for your own.
-- **Technique guides** for 18 exercises: a 3D figure shows the right way and the common mistake, from every side, with
+- **Technique guides** for 18 exercises, opened from your plan or a session: a 3D figure shows the right way and the common mistake, from every side, with
   steps, safety tips and a link to a real trainer.
 - **Guided sessions**: warm-up, sets with one tap each, a rest timer, run and walk intervals with a voice, and a "Something
   hurts" button. A short health check comes before the first one.

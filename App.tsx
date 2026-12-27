@@ -11,7 +11,6 @@ import { VoicePlayer } from './src/flow/VoicePlayer';
 import { Train } from './src/flow/Train';
 import { alertsVisit } from './src/push';
 import { AlertsPage } from './src/screens/AlertsPage';
-import { Guides } from './src/screens/Guides';
 import { Onboarding } from './src/screens/Onboarding';
 import { Party } from './src/screens/Party';
 import { Plan } from './src/screens/Plan';
@@ -26,7 +25,6 @@ import { useGame } from './src/useGame';
 const TABS: { key: Tab; label: string }[] = [
   { key: 'today', label: 'Today' },
   { key: 'plan', label: 'Plan' },
-  { key: 'guides', label: 'Guides' },
   { key: 'party', label: 'Party' },
   { key: 'progress', label: 'Progress' },
 ];
@@ -113,7 +111,6 @@ export default function App() {
             <View style={styles.fill}>
               {tab === 'today' && <Today app={app} />}
               {tab === 'plan' && <Plan app={app} note={arrival?.note} />}
-              {tab === 'guides' && <Guides app={app} />}
               {tab === 'party' && <Party app={app} hit={arrival?.hit} />}
               {tab === 'progress' && <Progress app={app} />}
             </View>
