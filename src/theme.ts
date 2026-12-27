@@ -3,7 +3,7 @@
  * again. The value here is the one of dark mode. Those of OLED mode are in public/index.html.
  */
 const web = typeof document !== 'undefined';
-const themed = (name: string, dark: string) => (web ? `var(--${name}, ${dark})` : dark);
+export const themed = (name: string, dark: string) => (web ? `var(--${name}, ${dark})` : dark);
 
 export const colors = {
   bg: themed('bg', '#0A1120'),

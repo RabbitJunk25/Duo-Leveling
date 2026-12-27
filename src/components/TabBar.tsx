@@ -1,5 +1,6 @@
 import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { themed } from '../theme';
 import { BAR_LENS } from '../flow/useSwipe';
 import { Icon, IconName } from './icons';
 
@@ -40,7 +41,7 @@ export function TabBar<T extends IconName>({
       <View style={[s.bar, shade]} accessibilityRole="tablist">
         {/* A blur fades out along its own edges, so it reaches past the bar and is cut to its shape. */}
         <View style={s.cut} pointerEvents="none">
-          <View style={[s.blur, blur]} />
+          <View id="bar-blur" style={[s.blur, blur]} />
           <View style={[StyleSheet.absoluteFill, s.tint, solid && s.solid, shine]} />
         </View>
         <View
@@ -86,7 +87,7 @@ const BLUR = 'blur(14px) saturate(170%)';
 const blur = web({ backdropFilter: BLUR, WebkitBackdropFilter: BLUR });
 const shine = web({
   backgroundImage:
-    'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0.08) 100%)',
+    'var(--bar-shine, linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0.08) 100%))',
   borderRadius: HEIGHT / 2,
   boxShadow: [
     'inset 0 1px 0.5px rgba(255,255,255,0.5)',
@@ -118,7 +119,7 @@ const s = StyleSheet.create({
   },
   cut: { ...StyleSheet.absoluteFill, borderRadius: HEIGHT / 2, overflow: 'hidden' },
   blur: { position: 'absolute', top: -48, right: -48, bottom: -48, left: -48 },
-  tint: { backgroundColor: 'rgba(28, 28, 30, 0.62)' },
+  tint: { backgroundColor: themed('bar-tint', 'rgba(28, 28, 30, 0.62)') },
   // Without the blur, letters behind the bar would run through its own.
   solid: { backgroundColor: GREY },
   drop: { position: 'absolute', top: 5, bottom: 5, left: 0, paddingHorizontal: 5 },
