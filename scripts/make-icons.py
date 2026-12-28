@@ -4,7 +4,6 @@ Run it after changing an icon: pip install fonttools skia-pathops && python3 scr
 The names below, in this order, are also in src/components/icons.tsx.
 """
 
-import math
 import pathlib
 import re
 
@@ -23,16 +22,6 @@ def circle(x, y, r):
     return CIRCLE.format(x0=x - r, y=y, r=r, d=2 * r)
 
 
-def cog(x, y, teeth, root=6.9, tip=9.3):
-    """The outline of a gear wheel: up to the tip of a tooth, across it and down again, all the way round."""
-    points = []
-    for i in range(teeth):
-        for turn, r in ((-0.27, root), (-0.17, tip), (0.17, tip), (0.27, root)):
-            angle = 2 * math.pi * (i + turn) / teeth
-            points.append(f"{x + r * math.sin(angle):.2f} {y - r * math.cos(angle):.2f}")
-    return "M" + "L".join(points) + "z"
-
-
 def box(x, y, w, h, r):
     return (
         f"M{x + r} {y}h{w - 2 * r}a{r} {r} 0 0 1 {r} {r}v{h - 2 * r}a{r} {r} 0 0 1 -{r} {r}"
@@ -49,7 +38,10 @@ ICONS = {
         "M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5.2a3.2 3.2 0 0 1 0 5.8M18 14.6c2 .8 3 2.6 3 5.4",
     ],
     "progress": ["M4 20V11M10 20V5M16 20v-7M21 20H3"],
-    "gear": [circle(12, 12, 2.9), cog(12, 12, 8)],
+    "gear": [
+        circle(12, 12, 3),
+        "M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2",
+    ],
     "chat": ["M4 5h16v11H10l-5 4v-4H4z", "M8 9.5h8M8 12.5h5"],
     "ok": ["m5 12.5 4.5 4.5L19 7.5"],
     "plus": ["M12 5v14M5 12h14"],
@@ -91,6 +83,7 @@ ICONS = {
     "journal": ["M7 3.5h11v17H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM9 8h5M9 11.5h5", "M5 18.5a2 2 0 0 1 2-2h11"],
     "trophy": ["M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 6H4c0 3 1.2 4.6 3.7 5M16.5 6H20c0 3-1.2 4.6-3.7 5M12 14v3.500M8 20.500c0-2 1.5-3 4-3s4 1 4 3z"],
     "bin": ["M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 13h9l1-13M10.3 11v5M13.7 11v5"],
+    "menu": ["M4 6.5h16M4 12h16M4 17.5h16"],
 }
 
 GRID, EM = 24, 1200
