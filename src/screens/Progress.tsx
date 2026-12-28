@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
-import { Card, Cta, IconBox, ListRow, Page, Section, Seg } from '../components/kit';
-import type { IconName } from '../components/icons';
+import { Card, Cta, Page, Seg } from '../components/kit';
 import { SeasonCard } from '../components/SeasonCard';
 import { Bar, SystemWindow, WeekDots } from '../components/ui';
 import { Beats, Nights, WatchChip } from '../components/watch';
@@ -11,7 +10,7 @@ import { MUSCLES, Muscle } from '../fit/exercises';
 import { goalShare, stateText } from '../fit/goals';
 import { recovery, review, sessionsIn, sessionWeeks, weekToReview } from '../fit/recovery';
 import { weekday } from '../fit/week';
-import { SheetPage, useFlow } from '../flow/context';
+import { useFlow } from '../flow/context';
 import { usePlan } from '../flow/usePlan';
 import { FxView } from '../fx/FxView';
 import { addDays, isCleared, weekStart } from '../logic';
@@ -247,15 +246,8 @@ function Muscles({ app }: { app: AppModel }) {
 
 // ---- The page --------------------------------------------------------------------------
 
-const MORE: { icon: IconName; title: string; detail: string; page: SheetPage }[] = [
-  { icon: 'trophy', title: 'Stats and trophies', detail: 'Your radar chart, rank and badges', page: { kind: 'stats' } },
-  { icon: 'calendar', title: 'Calendar', detail: 'Every day of your season', page: { kind: 'calendar' } },
-  { icon: 'journal', title: 'Journal', detail: 'Notes and extra workouts', page: { kind: 'journal' } },
-  { icon: 'shield', title: 'Body and injuries', detail: 'Weight, height, BMI and recovery quests', page: { kind: 'coach', page: 'Body' } },
-];
-
 export function Progress({ app }: { app: AppModel }) {
-  const { me, myDays, open } = useFlow();
+  const { me, myDays } = useFlow();
   const { today } = app;
   const { week, goal, measures, trained } = usePlan(app);
   const monday = weekStart(today);
@@ -314,20 +306,6 @@ export function Progress({ app }: { app: AppModel }) {
 
       {showMuscles ? <Muscles app={app} /> : null}
       <SeasonCard app={app} />
-
-      <Section title="Also on this page" />
-      <Card style={{ paddingVertical: 4 }}>
-        {MORE.map((x, i) => (
-          <ListRow
-            key={x.title}
-            first={!i}
-            title={x.title}
-            detail={x.detail}
-            left={<IconBox name={x.icon} />}
-            onPress={() => open(x.page)}
-          />
-        ))}
-      </Card>
     </Page>
   );
 }

@@ -9,7 +9,7 @@ fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a
 
 ## What it does
 
-Four tabs: Today, Plan, Party and Progress. The menu button at the top right of every tab opens Shelves, with Settings inside. The Coach is under Progress, Body and injuries.
+Four tabs: Today, Plan, Party and Progress. The menu button at the top right of every tab opens Shelves, with Stats and trophies, the Calendar, the Journal, Body and injuries (the Coach) and Settings.
 
 ### The daily quest
 - **Daily reminder** at the time each person picks (change it in Shelves, Settings).
