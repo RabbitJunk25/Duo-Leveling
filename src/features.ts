@@ -5,6 +5,7 @@ export type Mode = 'pro' | 'lite';
 
 /** What lite mode hides. */
 const HIDDEN = {
+  habits: true, // the card on the Today tab
   muscleRecovery: true, // the card on the Progress tab
   weekPlan: true, // "This week" on the Plan tab, which makes way for the month
 };

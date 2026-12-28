@@ -10,6 +10,7 @@ import { QuestCard } from '../components/QuestCard';
 import { Bar, RankBadge, SystemWindow } from '../components/ui';
 import { Workouts } from '../components/Workouts';
 import { needsRest } from '../coach/injury';
+import { useFeature } from '../features';
 import type { HabitDay, Level } from '../fit/data';
 import { setHabit } from '../fit/edit';
 import { LEVEL_TITLES, LONG_DAYS, placeOf, Session } from '../fit/week';
@@ -284,6 +285,7 @@ function Habits({ app }: { app: AppModel }) {
 }
 
 export function Today({ app }: { app: AppModel }) {
+  const showHabits = useFeature('habits');
   const { open } = useFlow();
   const { data, busy, refresh } = app.watch;
   return (
@@ -313,8 +315,12 @@ export function Today({ app }: { app: AppModel }) {
       <Feeling app={app} />
       <Section title="Today's session" />
       <SessionCard app={app} />
-      <Section title="Habits" action="Add your own" onAction={() => open({ kind: 'habit' })} />
-      <Habits app={app} />
+      {showHabits ? (
+        <>
+          <Section title="Habits" action="Add your own" onAction={() => open({ kind: 'habit' })} />
+          <Habits app={app} />
+        </>
+      ) : null}
       <Workouts app={app} day={app.today} own />
       {app.syncError ? <Text style={s.error}>Sync paused: {app.syncError}. Pull down to retry.</Text> : null}
     </Page>
