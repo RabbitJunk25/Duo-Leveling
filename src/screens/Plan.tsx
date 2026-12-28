@@ -286,13 +286,6 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
         detail={watch.brand ? updateText(watch, today) : BRAND_NAMES}
         onPress={() => open({ kind: 'watch' })}
       />
-      <LinkCard
-        icon="shield"
-        tint={colors.success}
-        title="Train safely"
-        detail="Warm up, build up slowly, know when to stop"
-        onPress={() => open({ kind: 'safety' })}
-      />
     </Page>
   );
 }

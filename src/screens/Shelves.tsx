@@ -3,6 +3,7 @@ import { EquipmentCard } from '../components/EquipmentCard';
 import type { IconName } from '../components/icons';
 import { Card, IconBox, LinkCard, ListRow, Sheet } from '../components/kit';
 import { SheetPage, useFlow } from '../flow/context';
+import { colors } from '../theme';
 import type { AppModel } from '../useApp';
 
 const PAGES: { icon: IconName; title: string; detail: string; page: SheetPage }[] = [
@@ -29,6 +30,13 @@ export function Shelves({ app }: { app: AppModel }) {
           />
         ))}
       </Card>
+      <LinkCard
+        icon="shield"
+        tint={colors.success}
+        title="Train safely"
+        detail="Warm up, build up slowly, know when to stop"
+        onPress={() => open({ kind: 'safety' })}
+      />
       <LinkCard
         icon="gear"
         title="Settings"
