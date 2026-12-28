@@ -57,7 +57,7 @@ export function LayoutCard() {
         ) : null}
         <ModeRow
           name={pro ? 'Pro mode' : 'Lite mode'}
-          detail={pro ? 'Every feature is showing' : 'Muscle recovery is hidden'}
+          detail={pro ? 'Every feature is showing' : 'Simpler Plan and Progress tabs'}
           label="Pro mode"
           on={pro}
           onChange={(on) => setMode(on ? 'pro' : 'lite')}

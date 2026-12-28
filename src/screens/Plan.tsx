@@ -3,9 +3,11 @@ import { Pressable, ScrollViewInstance, StyleSheet, Text, View } from 'react-nat
 import { GoalChart } from '../components/GoalChart';
 import { Icon } from '../components/icons';
 import { Card, Chips, Cta, IconButton, LinkCard, Note, Page, Section, Seg } from '../components/kit';
+import { MonthCard } from '../components/MonthCard';
 import { SessionList } from '../components/moves';
 import { Bar } from '../components/ui';
 import { WatchChip } from '../components/watch';
+import { useFeature } from '../features';
 import { MINUTES, Minutes } from '../fit/data';
 import { goalShare, onTrack, reached, stateText } from '../fit/goals';
 import { DAYS, LONG_DAYS, placeOf, Session, sessionOn, weekday } from '../fit/week';
@@ -105,6 +107,7 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
   const now = weekday(today);
   const [day, setDay] = useState(now);
   const [editing, setEditing] = useState(false);
+  const showWeek = useFeature('weekPlan');
   const scroll = useRef<ScrollViewInstance>(null);
   const [weekAt, setWeekAt] = useState<number | null>(null);
   useEffect(() => setDay(now), [now]);
@@ -184,87 +187,95 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
         </Card>
       ) : null}
 
-      <View onLayout={(e) => setWeekAt(e.nativeEvent.layout.y)}>
-        <Section title="This week" action={editing ? 'Done' : 'Change days'} onAction={() => setEditing(!editing)} />
-      </View>
-      {note ? <Note>{note}</Note> : null}
-      <Card>
-        <WeekRow
-          week={week}
-          doneOn={doneOn}
-          seenOn={seenOn}
-          today={now}
-          value={day}
-          editing={editing}
-          onPress={tapDay}
-        />
-        {editing ? (
-          <Text style={[s.dim, { marginTop: 10 }]}>
-            Tap the days you want to train. {fit.days.length} {fit.days.length === 1 ? 'day' : 'days'} chosen.
-          </Text>
-        ) : (
-          <View style={{ marginTop: 14 }}>
-            <View style={s.between}>
-              <Text style={[s.title, { flex: 1 }]}>{shown?.name ?? seen?.name ?? 'Rest'}</Text>
-              <Text style={s.dim}>
-                {day === now ? 'Today' : LONG_DAYS[day]}
-                {shown ? `, ${shown.minutes} min` : ''}
+      <View onLayout={(e) => setWeekAt(e.nativeEvent.layout.y)} />
+      {showWeek ? (
+        <>
+          <Section title="This week" action={editing ? 'Done' : 'Change days'} onAction={() => setEditing(!editing)} />
+          {note ? <Note>{note}</Note> : null}
+          <Card>
+            <WeekRow
+              week={week}
+              doneOn={doneOn}
+              seenOn={seenOn}
+              today={now}
+              value={day}
+              editing={editing}
+              onPress={tapDay}
+            />
+            {editing ? (
+              <Text style={[s.dim, { marginTop: 10 }]}>
+                Tap the days you want to train. {fit.days.length} {fit.days.length === 1 ? 'day' : 'days'} chosen.
               </Text>
-            </View>
-            {shown?.kind === 'lift' ? (
-              <Chips
-                scroll
-                style={{ marginTop: 12 }}
-                options={fit.places.map((p) => [p.id, p.name] as const)}
-                value={placeOf(fit, day).id}
-                onChange={(id) => setFit((f) => ({ at: { ...f.at, [day]: id } }))}
-              />
-            ) : null}
-            {shown ? (
-              <View style={{ marginTop: 8 }}>
-                <SessionList
-                  session={shown}
-                  fit={fit}
-                  sets={sets}
-                  zone={zone}
-                  right={(move) => (
-                    <IconButton
-                      plain
-                      name="swap"
-                      color={colors.glow}
-                      label={`Swap ${move.name}`}
-                      onPress={() => open({ kind: 'swap', slot: move.slot, day })}
-                    />
-                  )}
-                />
-              </View>
-            ) : seen ? null : (
-              <Text style={[s.dim, { marginTop: 6 }]}>
-                {app.coach.injury && !week.length
-                  ? 'Training sessions wait until your injury has healed.'
-                  : 'Only the daily quest. Muscle grows while you rest.'}
-              </Text>
-            )}
-            {seen ? (
-              <View style={{ marginTop: 8, gap: 6 }}>
-                <Text style={s.seen}>
-                  {shown ? `${seen.name}, ` : ''}
-                  {seen.min} minutes{seen.hr ? `, average ${seen.hr} beats a minute` : ''}.
-                </Text>
-                <WatchChip />
-                {isCardio(seen) ? (
+            ) : (
+              <View style={{ marginTop: 14 }}>
+                <View style={s.between}>
+                  <Text style={[s.title, { flex: 1 }]}>{shown?.name ?? seen?.name ?? 'Rest'}</Text>
                   <Text style={s.dim}>
-                    I count it as cardio{shorter ? `, so ${shorter.day === now ? 'today' : LONG_DAYS[shorter.day]}'s run is shorter` : ''}.
+                    {day === now ? 'Today' : LONG_DAYS[day]}
+                    {shown ? `, ${shown.minutes} min` : ''}
                   </Text>
+                </View>
+                {shown?.kind === 'lift' ? (
+                  <Chips
+                    scroll
+                    style={{ marginTop: 12 }}
+                    options={fit.places.map((p) => [p.id, p.name] as const)}
+                    value={placeOf(fit, day).id}
+                    onChange={(id) => setFit((f) => ({ at: { ...f.at, [day]: id } }))}
+                  />
+                ) : null}
+                {shown ? (
+                  <View style={{ marginTop: 8 }}>
+                    <SessionList
+                      session={shown}
+                      fit={fit}
+                      sets={sets}
+                      zone={zone}
+                      right={(move) => (
+                        <IconButton
+                          plain
+                          name="swap"
+                          color={colors.glow}
+                          label={`Swap ${move.name}`}
+                          onPress={() => open({ kind: 'swap', slot: move.slot, day })}
+                        />
+                      )}
+                    />
+                  </View>
+                ) : seen ? null : (
+                  <Text style={[s.dim, { marginTop: 6 }]}>
+                    {app.coach.injury && !week.length
+                      ? 'Training sessions wait until your injury has healed.'
+                      : 'Only the daily quest. Muscle grows while you rest.'}
+                  </Text>
+                )}
+                {seen ? (
+                  <View style={{ marginTop: 8, gap: 6 }}>
+                    <Text style={s.seen}>
+                      {shown ? `${seen.name}, ` : ''}
+                      {seen.min} minutes{seen.hr ? `, average ${seen.hr} beats a minute` : ''}.
+                    </Text>
+                    <WatchChip />
+                    {isCardio(seen) ? (
+                      <Text style={s.dim}>
+                        I count it as cardio{shorter ? `, so ${shorter.day === now ? 'today' : LONG_DAYS[shorter.day]}'s run is shorter` : ''}.
+                      </Text>
+                    ) : null}
+                  </View>
+                ) : null}
+                {canTrain && level !== 'light' ? (
+                  <Cta quiet icon="play" label="Do this one today" onPress={() => startSession(day)} />
                 ) : null}
               </View>
-            ) : null}
-            {canTrain && level !== 'light' ? (
-              <Cta quiet icon="play" label="Do this one today" onPress={() => startSession(day)} />
-            ) : null}
-          </View>
-        )}
-      </Card>
+            )}
+          </Card>
+        </>
+      ) : (
+        <>
+          {note ? <Note>{note}</Note> : null}
+          <MonthCard app={app} />
+        </>
+      )}
 
       <Section title="Your setup" />
       <Card>

@@ -5,33 +5,12 @@ import { MemberPicker, SystemWindow } from '../components/ui';
 import { extraText, summarise } from '../extras';
 import { useFlow } from '../flow/context';
 import { addDays, daysOf, DayTotal, isCleared, lateDays, parseDay, totalsByDay, weekStart } from '../logic';
+import { DOW, monthGrid, monthOf, MONTHS, shiftMonth } from '../month';
 import { clearedDaysOf, clearedFromState, countBetween, daysBetween, Season, seasonFor } from '../season';
 import { colors, display } from '../theme';
 import { SharedExtra } from '../types';
 import { AppModel } from '../useApp';
 
-const DOW = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-const monthOf = (day: string) => day.slice(0, 7);
-const shiftMonth = (month: string, n: number) => {
-  const [y, m] = month.split('-').map(Number);
-  const i = y * 12 + (m - 1) + n;
-  return `${Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`;
-};
 const longDate = (day: string) =>
   parseDay(day).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -182,13 +161,7 @@ export function Calendar({ app }: { app: AppModel }) {
   const canBack = month > firstMonth;
   const canNext = month < monthOf(today);
 
-  const first = `${month}-01`;
-  const length = daysBetween(first, `${shiftMonth(month, 1)}-01`);
-  const cells: (string | null)[] = [
-    ...Array<null>(daysBetween(weekStart(first), first)).fill(null),
-    ...Array.from({ length }, (_, i) => addDays(first, i)),
-  ];
-  while (cells.length % 7) cells.push(null);
+  const { first, last, length, cells } = monthGrid(month);
   const [y, m] = month.split('-').map(Number);
 
   return (
@@ -212,7 +185,7 @@ export function Calendar({ app }: { app: AppModel }) {
               {MONTHS[m - 1]} {y}
             </Text>
             <Text style={styles.monthCount}>
-              {countBetween(me.cleared, first, addDays(first, length - 1))} / {length} cleared
+              {countBetween(me.cleared, first, last)} / {length} cleared
             </Text>
           </View>
           <Pressable
