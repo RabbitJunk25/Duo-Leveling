@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
 import { GoalChart } from '../components/GoalChart';
 import { Icon } from '../components/icons';
-import { Card, Chips, Cta, IconButton, LinkCard, Note, Page, Section, Seg } from '../components/kit';
+import { Card, Chips, Cta, IconButton, Note, Page, Section, Seg } from '../components/kit';
 import { MonthCard } from '../components/MonthCard';
 import { SessionList } from '../components/moves';
 import { Bar } from '../components/ui';
@@ -18,8 +18,8 @@ import { usePlan } from '../flow/usePlan';
 import { addDays, weekStart } from '../logic';
 import { colors, display } from '../theme';
 import type { AppModel } from '../useApp';
-import { activityOn, isCardio, updateText } from '../watch/body';
-import { Activity, BRAND_NAMES, BRANDS } from '../watch/data';
+import { activityOn, isCardio } from '../watch/body';
+import type { Activity } from '../watch/data';
 import { isFilled } from '../watch/goals';
 
 export function PaceText({ goal, measures }: { goal: Goal; measures: Measures }) {
@@ -287,16 +287,6 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
           onChange={(minutes) => setFit({ minutes })}
         />
       </Card>
-      <LinkCard
-        icon="watch"
-        title={
-          watch.brand
-            ? `${BRANDS[watch.brand].name} watch connected`.replace('Watch watch', 'Watch')
-            : 'Connect your watch'
-        }
-        detail={watch.brand ? updateText(watch, today) : BRAND_NAMES}
-        onPress={() => open({ kind: 'watch' })}
-      />
     </Page>
   );
 }

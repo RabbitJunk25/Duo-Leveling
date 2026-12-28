@@ -36,7 +36,7 @@ Four tabs: Today, Plan, Party and Progress. The menu button at the top right of 
 - Missing a session never breaks a streak. Only the daily quest counts for that.
 
 ### Your watch
-- Connect a **Samsung, Apple, Xiaomi, Honor, OPPO or Huawei** watch under Plan or Settings. The app says honestly what
+- Connect a **Samsung, Apple, Xiaomi, Honor, OPPO or Huawei** watch under Shelves, Settings. The app says honestly what
   each brand shares on your phone, and you choose what it may read: sleep, heart rate, steps, workouts and weight.
 - A short night or a high resting heart rate makes today's session a little easier. Football or a ride counts as cardio, so
   the next run gets shorter. You always have the last word: tap how you feel on Today.

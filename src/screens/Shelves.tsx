@@ -1,7 +1,7 @@
 import React from 'react';
 import { EquipmentCard } from '../components/EquipmentCard';
 import type { IconName } from '../components/icons';
-import { Card, IconBox, LinkCard, ListRow, Sheet } from '../components/kit';
+import { LinkCard, Sheet } from '../components/kit';
 import { SheetPage, useFlow } from '../flow/context';
 import { colors } from '../theme';
 import type { AppModel } from '../useApp';
@@ -18,18 +18,9 @@ export function Shelves({ app }: { app: AppModel }) {
   const { open, back } = useFlow();
   return (
     <Sheet title="Shelves" onBack={back} menu>
-      <Card style={{ paddingVertical: 4 }}>
-        {PAGES.map((x, i) => (
-          <ListRow
-            key={x.title}
-            first={!i}
-            title={x.title}
-            detail={x.detail}
-            left={<IconBox name={x.icon} />}
-            onPress={() => open(x.page)}
-          />
-        ))}
-      </Card>
+      {PAGES.map((x) => (
+        <LinkCard key={x.title} icon={x.icon} title={x.title} detail={x.detail} onPress={() => open(x.page)} />
+      ))}
       <LinkCard
         icon="shield"
         tint={colors.success}
