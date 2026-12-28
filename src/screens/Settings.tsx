@@ -2,6 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import React, { useState } from 'react';
 import { Platform, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinkCard, Sheet } from '../components/kit';
+import { FeaturesCard } from '../components/FeaturesCard';
 import { ThemeCard } from '../components/ThemeCard';
 import { GlowButton, Label, pad2, Stepper, SystemWindow } from '../components/ui';
 import { PushCard } from '../components/PushCard';
@@ -87,6 +88,7 @@ export function Settings({ app, update }: { app: AppModel; update: AppUpdate }) 
         onPress={() => open({ kind: 'watch' })}
       />
       <ThemeCard />
+      <FeaturesCard />
 
       <SystemWindow title="Daily reminder">
         <View style={styles.timeRow}>

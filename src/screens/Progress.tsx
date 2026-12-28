@@ -6,6 +6,7 @@ import { SeasonCard } from '../components/SeasonCard';
 import { Bar, SystemWindow, WeekDots } from '../components/ui';
 import { Beats, Nights, WatchChip } from '../components/watch';
 import type { Feel } from '../coach/data';
+import { useFeature } from '../features';
 import { MUSCLES, Muscle } from '../fit/exercises';
 import { goalShare, stateText } from '../fit/goals';
 import { recovery, review, sessionsIn, sessionWeeks, weekToReview } from '../fit/recovery';
@@ -260,6 +261,7 @@ export function Progress({ app }: { app: AppModel }) {
   const monday = weekStart(today);
   const done = sessionsIn(trained, monday);
   const planned = Math.max(week.length, done);
+  const showMuscles = useFeature('muscleRecovery');
   const quests = Array.from({ length: 7 }, (_, i) => addDays(monday, i)).filter((d) => isCleared(myDays.get(d))).length;
   const soFar = weekday(today) + 1;
   const bars = sessionWeeks(trained, today);
@@ -310,7 +312,7 @@ export function Progress({ app }: { app: AppModel }) {
         </View>
       </Card>
 
-      <Muscles app={app} />
+      {showMuscles ? <Muscles app={app} /> : null}
       <SeasonCard app={app} />
 
       <Section title="Also on this page" />
