@@ -37,7 +37,6 @@ export const ICONS = [
   'journal',
   'trophy',
   'bin',
-  'menu',
 ] as const;
 export type IconName = (typeof ICONS)[number];
 
