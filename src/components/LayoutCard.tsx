@@ -42,8 +42,8 @@ export function LayoutCard() {
   const pro = useMode() === 'pro';
   return (
     <SystemWindow title="Layout">
-      {canChangeTheme ? (
-        <>
+      <View style={s.rows}>
+        {canChangeTheme ? (
           <ModeRow
             name={oled ? 'OLED mode' : 'Dark mode'}
             detail={oled ? 'Pure black with dark grey cards' : 'Switch on for OLED mode, in pure black'}
@@ -54,23 +54,22 @@ export function LayoutCard() {
               setOled(on);
             }}
           />
-          <View style={s.line} />
-        </>
-      ) : null}
-      <ModeRow
-        name={pro ? 'Pro mode' : 'Lite mode'}
-        detail={pro ? 'Every feature is showing' : 'Muscle recovery is hidden'}
-        label="Pro mode"
-        on={pro}
-        onChange={(on) => setMode(on ? 'pro' : 'lite')}
-      />
+        ) : null}
+        <ModeRow
+          name={pro ? 'Pro mode' : 'Lite mode'}
+          detail={pro ? 'Every feature is showing' : 'Muscle recovery is hidden'}
+          label="Pro mode"
+          on={pro}
+          onChange={(on) => setMode(on ? 'pro' : 'lite')}
+        />
+      </View>
     </SystemWindow>
   );
 }
 
 const s = StyleSheet.create({
+  rows: { gap: 18 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   name: { color: colors.text, fontFamily: display, fontSize: 16, lineHeight: 21 },
   detail: { color: colors.textDim, fontSize: 14, lineHeight: 20 },
-  line: { height: 1, backgroundColor: colors.hair, marginVertical: 14 },
 });
