@@ -1,4 +1,4 @@
-"""Draws the app icon, a blue dumbbell on a dark background, in every size the app needs.
+"""Draws the app icon, a blue dumbbell on the dark grey of an iPhone's own dark icons, in every size the app needs.
 
 Run it after changing the drawing: pip install playwright pillow && python3 scripts/make-app-icon.py
 """
@@ -25,7 +25,7 @@ def svg(scale, back=True, mark=True, color=BLUE):
     shape = f'<g transform="translate(512 512) rotate(-45) scale({scale})">{DUMBBELL}</g>'
     drawing = f'<g fill="{color}">{shape}</g>' if mark else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%"><defs>
-<radialGradient id="b"><stop offset="0" stop-color="#0E1B33"/><stop offset="1" stop-color="#05070D"/></radialGradient></defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2B2D"/><stop offset="1" stop-color="#141415"/></linearGradient></defs>
 {background}{drawing}</svg>"""
 
 
