@@ -1,4 +1,4 @@
-"""Draws the app icon, a glowing blue dumbbell on a dark background, in every size the app needs.
+"""Draws the app icon, a blue dumbbell on a dark background, in every size the app needs.
 
 Run it after changing the drawing: pip install playwright pillow && python3 scripts/make-app-icon.py
 """
@@ -20,25 +20,23 @@ for side in (-1, 1):
 DUMBBELL = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/>' for x, y, w, h, r in PARTS)
 
 
-def svg(scale, back=True, mark=True, color=BLUE, glow=True):
+def svg(scale, back=True, mark=True, color=BLUE):
     background = '<rect width="1024" height="1024" fill="url(#b)"/>' if back else ""
     shape = f'<g transform="translate(512 512) rotate(-45) scale({scale})">{DUMBBELL}</g>'
-    halo = f'<g fill="{color}" opacity=".6" filter="url(#g)">{shape}</g>' if glow else ""
-    drawing = f'{halo}<g fill="{color}">{shape}</g>' if mark else ""
+    drawing = f'<g fill="{color}">{shape}</g>' if mark else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%"><defs>
-<radialGradient id="b"><stop offset="0" stop-color="#0E1B33"/><stop offset="1" stop-color="#05070D"/></radialGradient>
-<filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter></defs>
+<radialGradient id="b"><stop offset="0" stop-color="#0E1B33"/><stop offset="1" stop-color="#05070D"/></radialGradient></defs>
 {background}{drawing}</svg>"""
 
 
 # Android crops its layers to the middle, so the dumbbell is smaller there.
 FILES = {
     "assets/icon.png": (1024, svg(0.92)),
-    "assets/favicon.png": (48, svg(1.12, glow=False)),
+    "assets/favicon.png": (48, svg(1.12)),
     "assets/splash-icon.png": (1024, svg(0.75, back=False)),
     "assets/android-icon-background.png": (1024, svg(1, mark=False)),
     "assets/android-icon-foreground.png": (1024, svg(0.72, back=False)),
-    "assets/android-icon-monochrome.png": (432, svg(0.72, back=False, color="#FFFFFF", glow=False)),
+    "assets/android-icon-monochrome.png": (432, svg(0.72, back=False, color="#FFFFFF")),
     "public/pwa-192.png": (192, svg(0.92)),
     "public/pwa-512.png": (512, svg(0.92)),
     "public/apple-touch-icon.png": (180, svg(0.92)),
