@@ -70,6 +70,6 @@ const s = StyleSheet.create({
   dow: { color: colors.textDim, fontFamily: display, fontSize: 12 },
   day: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   today: { borderWidth: 2, borderColor: colors.glow },
-  done: { backgroundColor: colors.success, borderColor: colors.success },
+  done: { backgroundColor: colors.glow, borderColor: colors.glow },
   number: { color: colors.text, fontSize: 14 },
 });
