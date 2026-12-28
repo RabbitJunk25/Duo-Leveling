@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="oled">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <title>Duo Leveling</title>
-    <meta name="theme-color" content="#0A1120" />
+    <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <!-- "default": a solid status bar in the colour of the theme (theme-color, or the background of the page). iPhones read
@@ -14,11 +14,12 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script>
-      // OLED mode, chosen in Settings (src/theme.ts): set before anything is drawn, so the other theme never flashes by.
+      // The app starts in OLED mode, with a black status bar. Dark mode, chosen in Settings (src/theme.ts), is set here
+      // before anything is drawn, so the other theme never flashes by.
       try {
-        if (localStorage.getItem('duo.theme') === 'oled') {
-          document.documentElement.dataset.theme = 'oled';
-          document.querySelector('meta[name=theme-color]').content = '#000000';
+        if (localStorage.getItem('duo.theme') === 'dark') {
+          delete document.documentElement.dataset.theme;
+          document.querySelector('meta[name=theme-color]').content = '#0A1120';
         }
       } catch (e) {}
     </script>
