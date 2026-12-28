@@ -32,7 +32,7 @@ export function Shelves({ app }: { app: AppModel }) {
       <LinkCard
         icon="gear"
         title="Settings"
-        detail="Theme, features, reminder and party"
+        detail="Layout, reminder, player and party"
         onPress={() => open({ kind: 'settings' })}
       />
       <EquipmentCard app={app} />
