@@ -10,6 +10,7 @@ import {
   Trophy,
   weeksWon,
 } from './duo';
+import { useFeature } from './features';
 import { addDays, daysOf, statsFor, totalsByDay, weekStart } from './logic';
 import * as store from './storage';
 import { AppModel, LogResult } from './useApp';
@@ -71,9 +72,11 @@ export function useGame(app: AppModel) {
   const trophies = useMemo(() => trophiesFor(myDays, me, won), [myDays, me, won]);
 
   const [steps, setSteps] = useState<Step[]>([]);
+  // Lite mode goes straight back to the tabs. What was earned is still noted as seen, so it doesn't play later in pro mode.
+  const celebrations = useFeature('celebrations');
   const enqueue = useCallback((more: Step[]) => {
-    if (more.length) setSteps((now) => [...now, ...more].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)));
-  }, []);
+    if (celebrations && more.length) setSteps((now) => [...now, ...more].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)));
+  }, [celebrations]);
 
   useEffect(() => {
     if (!saved || saved.id !== id) return;
