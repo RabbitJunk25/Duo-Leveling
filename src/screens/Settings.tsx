@@ -82,8 +82,8 @@ export function Settings({ app, update }: { app: AppModel; update: AppUpdate }) 
     <Sheet title="Settings" onBack={back}>
       <LinkCard
         icon="watch"
-        title="Watch"
-        detail={brand ? `${BRANDS[brand].name}, connected` : 'Not connected'}
+        title={brand ? 'Watch' : 'Connect your watch'}
+        detail={brand ? `${BRANDS[brand].name}, connected` : 'Sleep and heart rate adjust your plan'}
         onPress={() => open({ kind: 'watch' })}
       />
       <LayoutCard />

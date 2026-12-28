@@ -104,24 +104,14 @@ function Feeling({ app }: { app: AppModel }) {
     );
   const feeling = level && FEELING[level];
   return (
-    <>
-      <LinkCard
-        icon={level === 'full' ? 'ok' : 'chat'}
-        title={feeling?.title ?? 'How do you feel?'}
-        detail={feeling?.detail ?? "Three taps and I adjust today's session"}
-        onPress={() => open({ kind: 'check' })}
-      >
-        {watch.brand && numbers ? <BodyNumbers body={body} /> : null}
-      </LinkCard>
-      {watch.brand ? null : (
-        <LinkCard
-          icon="watch"
-          title="Connect your watch"
-          detail="Then your sleep and heart rate do the telling"
-          onPress={() => open({ kind: 'watch' })}
-        />
-      )}
-    </>
+    <LinkCard
+      icon={level === 'full' ? 'ok' : 'chat'}
+      title={feeling?.title ?? 'How do you feel?'}
+      detail={feeling?.detail ?? "Three taps and I adjust today's session"}
+      onPress={() => open({ kind: 'check' })}
+    >
+      {watch.brand && numbers ? <BodyNumbers body={body} /> : null}
+    </LinkCard>
   );
 }
 
