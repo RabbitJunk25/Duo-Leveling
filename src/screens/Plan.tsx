@@ -6,15 +6,13 @@ import { Card, Chips, Cta, IconButton, LinkCard, Note, Page, Section, Seg } from
 import { SessionList } from '../components/moves';
 import { Bar } from '../components/ui';
 import { WatchChip } from '../components/watch';
-import { MAX_PLACES, MINUTES, Minutes } from '../fit/data';
-import { savePlace } from '../fit/edit';
+import { MINUTES, Minutes } from '../fit/data';
 import { goalShare, onTrack, reached, stateText } from '../fit/goals';
-import { DAYS, kitText, LONG_DAYS, placeOf, Session, sessionOn, weekday } from '../fit/week';
+import { DAYS, LONG_DAYS, placeOf, Session, sessionOn, weekday } from '../fit/week';
 import type { Goal } from '../fit/data';
 import type { Measures } from '../fit/goals';
 import { useFlow } from '../flow/context';
 import { usePlan } from '../flow/usePlan';
-import { uuid } from '../ids';
 import { addDays, weekStart } from '../logic';
 import { colors, display } from '../theme';
 import type { AppModel } from '../useApp';
@@ -129,11 +127,6 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
       const days = f.days.includes(d) ? f.days.filter((x) => x !== d) : [...f.days, d];
       return days.length ? { days } : {};
     });
-  };
-  const addPlace = () => {
-    const id = uuid();
-    setFit((f) => savePlace(f, { id, name: 'New place', kit: [], weights: {} }));
-    open({ kind: 'kit', id });
   };
 
   return (
@@ -282,28 +275,6 @@ export function Plan({ app, note }: { app: AppModel; note?: string }) {
           value={fit.minutes}
           onChange={(minutes) => setFit({ minutes })}
         />
-      </Card>
-
-      <Section
-        title="Your equipment"
-        action={fit.places.length < MAX_PLACES ? 'Add a place' : undefined}
-        onAction={addPlace}
-      />
-      <Card style={s.list}>
-        {fit.places.map((p, i) => (
-          <Pressable
-            key={p.id}
-            onPress={() => open({ kind: 'kit', id: p.id })}
-            accessibilityRole="button"
-            style={[s.other, i > 0 && s.hair]}
-          >
-            <View style={s.between}>
-              <Text style={[s.name, { flex: 1 }]}>{p.name}</Text>
-              <Icon name="go" size={18} color={colors.textDim} />
-            </View>
-            <Text style={[s.dim, { marginTop: 4 }]}>{kitText(fit, p)}</Text>
-          </Pressable>
-        ))}
       </Card>
       <LinkCard
         icon="watch"

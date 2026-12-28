@@ -55,7 +55,7 @@ export function SheetView({ page, app, update }: { page: SheetPage; app: AppMode
     case 'shortcut':
       return <ShortcutSheet app={app} />;
     case 'shelves':
-      return <Shelves />;
+      return <Shelves app={app} />;
     case 'settings':
       return <Settings app={app} update={update} />;
   }

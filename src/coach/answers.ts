@@ -194,7 +194,7 @@ function kitReply(f: Facts, q: string): Reply {
   const place = places.find((p) => q.toLowerCase().includes(p.name.toLowerCase())) ?? places[0];
   const n = possibleAt(place).length + own.filter((o) => o.place === place.id).length;
   const tip = place.kit.length ? '' : ' A resistance band would add an exercise for your back.';
-  return { say: 'kit', text: `${plural(n, 'exercise')} with what you have at ${place.name}.${tip} You can change your equipment under Plan.` };
+  return { say: 'kit', text: `${plural(n, 'exercise')} with what you have at ${place.name}.${tip} You can change your equipment under Shelves.` };
 }
 
 /** Answers from the player's own data. Order matters: danger first, then pain, then everything else. */

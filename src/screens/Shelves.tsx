@@ -1,7 +1,9 @@
 import React from 'react';
+import { EquipmentCard } from '../components/EquipmentCard';
 import type { IconName } from '../components/icons';
 import { Card, IconBox, LinkCard, ListRow, Sheet } from '../components/kit';
 import { SheetPage, useFlow } from '../flow/context';
+import type { AppModel } from '../useApp';
 
 const PAGES: { icon: IconName; title: string; detail: string; page: SheetPage }[] = [
   { icon: 'trophy', title: 'Stats and trophies', detail: 'Your radar chart, rank and badges', page: { kind: 'stats' } },
@@ -11,7 +13,7 @@ const PAGES: { icon: IconName; title: string; detail: string; page: SheetPage }[
 ];
 
 /** What the menu button of the tabs opens: the way to the pages that are not a tab themselves. */
-export function Shelves() {
+export function Shelves({ app }: { app: AppModel }) {
   const { open, back } = useFlow();
   return (
     <Sheet title="Shelves" onBack={back} menu>
@@ -33,6 +35,7 @@ export function Shelves() {
         detail="Theme, features, reminder and party"
         onPress={() => open({ kind: 'settings' })}
       />
+      <EquipmentCard app={app} />
     </Sheet>
   );
 }
