@@ -4,6 +4,7 @@ import { Calendar } from '../screens/Calendar';
 import { Coach } from '../screens/Coach';
 import { Journal } from '../screens/Journal';
 import { Settings } from '../screens/Settings';
+import { Shelves } from '../screens/Shelves';
 import { Status } from '../screens/Status';
 import type { AppUpdate } from '../updates';
 import type { AppModel } from '../useApp';
@@ -53,6 +54,8 @@ export function SheetView({ page, app, update }: { page: SheetPage; app: AppMode
       return <BrandSheet app={app} brand={page.brand} />;
     case 'shortcut':
       return <ShortcutSheet app={app} />;
+    case 'shelves':
+      return <Shelves />;
     case 'settings':
       return <Settings app={app} update={update} />;
   }

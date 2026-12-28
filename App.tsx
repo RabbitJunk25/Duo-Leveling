@@ -35,7 +35,7 @@ const visit = alertsVisit();
 
 /** A page above the tabs. `leaving`: it was closed, but is still sliding away. */
 type Open = { key: number; page: SheetPage; leaving?: boolean };
-const slides = (page: SheetPage) => SLIDES && page.kind === 'settings';
+const slides = (page: SheetPage) => SLIDES && (page.kind === 'shelves' || page.kind === 'settings');
 
 export default function App() {
   const app = useApp();

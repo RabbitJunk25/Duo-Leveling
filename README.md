@@ -9,10 +9,10 @@ fitness goals. Dark "system window" look, levels, E to S ranks, a weekly boss, a
 
 ## What it does
 
-Four tabs: Today, Plan, Party and Progress. Settings is the button at the top right of every tab. The Coach is under Progress, Body and injuries.
+Four tabs: Today, Plan, Party and Progress. The menu button at the top right of every tab opens Shelves, with Settings inside. The Coach is under Progress, Body and injuries.
 
 ### The daily quest
-- **Daily reminder** at the time each person picks (change it in Settings).
+- **Daily reminder** at the time each person picks (change it in Shelves, Settings).
 - **Pace coach**: tap **Start quest** and follow the voice: down, up. Nothing to tap while you train; correct the
   count when you stop. Set the pace, and rest between sets for 15 seconds to 10 minutes.
 - **Quick log**: or type in a set yourself. Extra reps are welcome and earn XP. You can undo a mistaken set.

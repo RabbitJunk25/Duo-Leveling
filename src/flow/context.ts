@@ -18,7 +18,7 @@ export type SheetPage =
   | { kind: 'kit'; id: string }
   | { kind: 'coach'; page?: CoachPage }
   | { kind: 'brand'; brand: Brand }
-  | { kind: 'watch' | 'shortcut' | 'safety' | 'check' | 'habit' | 'settings' | 'stats' | 'calendar' | 'journal' };
+  | { kind: 'watch' | 'shortcut' | 'safety' | 'check' | 'habit' | 'shelves' | 'settings' | 'stats' | 'calendar' | 'journal' };
 
 /** What a tab should show on arrival. */
 export interface Arrival {

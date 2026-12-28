@@ -7,7 +7,7 @@ import { colors, display } from '../theme';
 import type { AppModel } from '../useApp';
 import { IconButton, MenuButton } from './kit';
 
-/** The title of the open tab. It stays in place while the pages below it scroll and slide. Settings is always on the right. */
+/** The title of the open tab. It stays in place while the pages below it scroll and slide. The menu button is always on the right. */
 export function TabHeader({ app, tab }: { app: AppModel; tab: Tab }) {
   const { me, open } = useFlow();
   const day = weekday(app.today);
@@ -32,7 +32,7 @@ export function TabHeader({ app, tab }: { app: AppModel; tab: Tab }) {
         <IconButton name="plus" label="New goal" onPress={() => open({ kind: 'wizard' })} />
       ) : null}
       <View style={s.menu}>
-        <MenuButton label="Settings" onPress={() => open({ kind: 'settings' })} />
+        <MenuButton label="Shelves" onPress={() => open({ kind: 'shelves' })} />
       </View>
     </View>
   );

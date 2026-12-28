@@ -300,7 +300,7 @@ export function IconButton({
   );
 }
 
-/** Opens Settings from the tabs, and closes it again. */
+/** Opens Shelves from the tabs, and closes it again. */
 export function MenuButton({ label, onPress }: { label: string; onPress: () => void }) {
   return <IconButton name="menu" label={label} plain size={28} color={colors.text} onPress={onPress} />;
 }
