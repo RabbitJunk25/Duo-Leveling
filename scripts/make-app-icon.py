@@ -12,17 +12,20 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLUE = "#4FC3FF"
 
-# Three chevrons that point up, stacked around 0, 0: half their width, how far each one rises, the line and the step.
-HALF, RISE, LINE, STEP = 205, 165, 80, 165
+# Three sharp chevrons that point up, stacked around 0, 0, with their sides cut straight down:
+# half their width, how far each one rises, how thick it is from top to bottom, and the step to the next.
+HALF, RISE, THICK, STEP = 275, 190, 100, 165
+TOP = -(RISE + THICK + 2 * STEP) / 2
 CHEVRONS = "".join(
-    f'<polyline points="{-HALF},{y + RISE / 2} 0,{y - RISE / 2} {HALF},{y + RISE / 2}"/>' for y in (-STEP, 0, STEP)
+    f'<polygon points="{-HALF},{y + RISE} 0,{y} {HALF},{y + RISE} {HALF},{y + RISE + THICK} 0,{y + THICK} {-HALF},{y + RISE + THICK}"/>'
+    for y in (TOP, TOP + STEP, TOP + 2 * STEP)
 )
 
 
 def svg(scale, back=True, mark=True, color=BLUE):
     background = '<rect width="1024" height="1024" fill="url(#b)"/>' if back else ""
     shape = f'<g transform="translate(512 512) scale({scale})">{CHEVRONS}</g>'
-    drawing = f'<g fill="none" stroke="{color}" stroke-width="{LINE}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>' if mark else ""
+    drawing = f'<g fill="{color}">{shape}</g>' if mark else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%"><defs>
 <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242426"/><stop offset="0.5" stop-color="#0F0F10"/></linearGradient></defs>
 {background}{drawing}</svg>"""
@@ -30,15 +33,15 @@ def svg(scale, back=True, mark=True, color=BLUE):
 
 # Android crops its layers to the middle, so the chevrons are smaller there.
 FILES = {
-    "assets/icon.png": (1024, svg(0.92)),
+    "assets/icon.png": (1024, svg(1.012)),
     "assets/favicon.png": (48, svg(1.12)),
     "assets/splash-icon.png": (1024, svg(0.75, back=False)),
     "assets/android-icon-background.png": (1024, svg(1, mark=False)),
     "assets/android-icon-foreground.png": (1024, svg(0.72, back=False)),
     "assets/android-icon-monochrome.png": (432, svg(0.72, back=False, color="#FFFFFF")),
-    "public/pwa-192.png": (192, svg(0.92)),
-    "public/pwa-512.png": (512, svg(0.92)),
-    "public/apple-touch-icon.png": (180, svg(0.92)),
+    "public/pwa-192.png": (192, svg(1.012)),
+    "public/pwa-512.png": (512, svg(1.012)),
+    "public/apple-touch-icon.png": (180, svg(1.012)),
 }
 
 with sync_playwright() as p:
