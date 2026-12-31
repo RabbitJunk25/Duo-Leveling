@@ -6,6 +6,7 @@ export type Mode = 'pro' | 'lite';
 /** What lite mode hides. */
 const HIDDEN = {
   celebrations: true, // the full-screen animations once the quest is done: cleared, level, streak and trophies
+  fighter: true, // the character with the streak, at the top of the Today tab
   habits: true, // the card on the Today tab
   muscleRecovery: true, // the card on the Progress tab
   questCard: true, // the daily quest on the Today tab, which makes way for the day's card with one button

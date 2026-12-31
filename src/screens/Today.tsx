@@ -39,8 +39,9 @@ function AlertsCard({ app }: { app: AppModel }) {
   return <PushCard app={app} />;
 }
 
-/** Rank, level and the streak fighter, who sleeps until enough of the party has cleared the day. */
+/** Rank, level and, in pro mode, the streak fighter, who sleeps until enough of the party has cleared the day. */
 function Power() {
+  const showFighter = useFeature('fighter');
   const { me, duo, others, covered } = useFlow();
   return (
     <View style={s.power}>
@@ -54,18 +55,20 @@ function Power() {
           {me.xpForNext - me.xpIntoLevel} XP to level {me.level + 1}
         </Text>
       </View>
-      <View style={s.fighterBox}>
-        {covered ? (
-          <View style={s.fighter} />
-        ) : (
-          <FxView
-            scene={{ type: 'fighter', form: duo.form, awake: duo.today }}
-            style={s.fighter}
-            label={`${others.length ? 'Party streak' : 'Streak'} ${duo.days} days, ${FORMS[duo.form].name} form${duo.today ? '' : ', asleep'}`}
-          />
-        )}
-        <Text style={[s.fighterDays, duo.today && { color: colors.gold }]}>{duo.days}</Text>
-      </View>
+      {showFighter ? (
+        <View style={s.fighterBox}>
+          {covered ? (
+            <View style={s.fighter} />
+          ) : (
+            <FxView
+              scene={{ type: 'fighter', form: duo.form, awake: duo.today }}
+              style={s.fighter}
+              label={`${others.length ? 'Party streak' : 'Streak'} ${duo.days} days, ${FORMS[duo.form].name} form${duo.today ? '' : ', asleep'}`}
+            />
+          )}
+          <Text style={[s.fighterDays, duo.today && { color: colors.gold }]}>{duo.days}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
