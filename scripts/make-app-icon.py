@@ -1,4 +1,4 @@
-"""Draws the app icon, a blue dumbbell on the dark grey of an iPhone's own dark icons, in every size the app needs.
+"""Draws the app icon, three blue chevrons on the dark grey of an iPhone's own dark icons, in every size the app needs.
 
 Run it after changing the drawing: pip install playwright pillow && python3 scripts/make-app-icon.py
 """
@@ -12,24 +12,23 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLUE = "#4FC3FF"
 
-# x, y, width, height, corner: the bar, then the plates and end caps of both sides, around 0, 0.
-PARTS = [(-190, -29, 380, 58, 0)]
-for side in (-1, 1):
-    for near, w, h, r in ((150, 84, 330, 30), (248, 66, 226, 26), (328, 40, 84, 18)):
-        PARTS.append((near if side > 0 else -near - w, -h / 2, w, h, r))
-DUMBBELL = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/>' for x, y, w, h, r in PARTS)
+# Three chevrons that point up, stacked around 0, 0: half their width, how far each one rises, the line and the step.
+HALF, RISE, LINE, STEP = 205, 165, 80, 165
+CHEVRONS = "".join(
+    f'<polyline points="{-HALF},{y + RISE / 2} 0,{y - RISE / 2} {HALF},{y + RISE / 2}"/>' for y in (-STEP, 0, STEP)
+)
 
 
 def svg(scale, back=True, mark=True, color=BLUE):
     background = '<rect width="1024" height="1024" fill="url(#b)"/>' if back else ""
-    shape = f'<g transform="translate(512 512) rotate(-45) scale({scale})">{DUMBBELL}</g>'
-    drawing = f'<g fill="{color}">{shape}</g>' if mark else ""
+    shape = f'<g transform="translate(512 512) scale({scale})">{CHEVRONS}</g>'
+    drawing = f'<g fill="none" stroke="{color}" stroke-width="{LINE}" stroke-linecap="round" stroke-linejoin="round">{shape}</g>' if mark else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%"><defs>
 <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242426"/><stop offset="0.5" stop-color="#0F0F10"/></linearGradient></defs>
 {background}{drawing}</svg>"""
 
 
-# Android crops its layers to the middle, so the dumbbell is smaller there.
+# Android crops its layers to the middle, so the chevrons are smaller there.
 FILES = {
     "assets/icon.png": (1024, svg(0.92)),
     "assets/favicon.png": (48, svg(1.12)),
