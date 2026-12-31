@@ -36,6 +36,7 @@ export function DayCard({ app }: { app: AppModel }) {
   const done = isCleared(me.today);
   const resting = needsRest(app.coach.injury);
   const recovery = swapFor(app.coach.injury, profile.abExercise);
+  const [upper, core] = (recovery ?? ['Pushups', profile.abExercise]).map((x) => (x === 'Other' ? 'ab reps' : x.toLowerCase()));
 
   // One tap logs whatever is left of the quest.
   const complete = () => {
@@ -61,13 +62,13 @@ export function DayCard({ app }: { app: AppModel }) {
         <Text style={s.sub}>
           {name} day {day} of {length} · {rest}
         </Text>
-        {done ? null : resting ? (
-          <Text style={s.note}>No training on a bad injury. Your streak is paused, so you lose nothing.</Text>
-        ) : recovery ? (
-          <Text style={s.note}>
-            Recovery quest: {PUSHUP_GOAL} {recovery[0].toLowerCase()} and {ABS_GOAL} {recovery[1].toLowerCase()}
-          </Text>
-        ) : null}
+        <Text style={[s.note, done && s.noteDone]}>
+          {done
+            ? `${me.today.pushups} ${upper} and ${me.today.abs} ${core} done`
+            : resting
+              ? 'No training on a bad injury. Your streak is paused, so you lose nothing.'
+              : `${recovery ? 'Recovery quest' : 'Quest'}: ${PUSHUP_GOAL} ${upper} and ${ABS_GOAL} ${core}`}
+        </Text>
       </View>
       {done ? (
         <View style={{ alignItems: 'center' }}>
@@ -96,6 +97,7 @@ const s = StyleSheet.create({
   date: { color: colors.text, fontFamily: display, fontSize: 20, marginTop: 8, textAlign: 'center' },
   sub: { color: colors.textDim, fontSize: 14, lineHeight: 20, marginTop: 3, textAlign: 'center' },
   note: { color: colors.text, fontSize: 14, lineHeight: 20, marginTop: 10, textAlign: 'center' },
+  noteDone: { color: colors.success, fontFamily: display },
   button: { marginTop: 0, minWidth: 230, paddingHorizontal: 24 },
   done: { marginTop: 0, minWidth: 230, paddingHorizontal: 24, opacity: 1, borderWidth: 1, borderColor: colors.edge },
   undo: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 24, marginTop: 4, marginBottom: -12 },
