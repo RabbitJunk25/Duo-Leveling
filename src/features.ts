@@ -8,6 +8,7 @@ const HIDDEN = {
   celebrations: true, // the full-screen animations once the quest is done: cleared, level, streak and trophies
   habits: true, // the card on the Today tab
   muscleRecovery: true, // the card on the Progress tab
+  questCard: true, // the daily quest on the Today tab, which makes way for the day's card with one button
   weekPlan: true, // "This week" on the Plan tab, which makes way for the month
 };
 export type Feature = keyof typeof HIDDEN;

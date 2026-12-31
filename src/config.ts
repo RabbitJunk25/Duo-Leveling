@@ -3,6 +3,7 @@ export const PUSHUP_GOAL = 20;
 export const ABS_GOAL = 30;
 // Seasons are calendar years. Everything before the first one is the warm-up.
 export const SEASON_FIRST_YEAR = 2027;
+export const WARMUP_FIRST = '2026-12-16';
 
 export const MAX_MEMBERS = 10;
 

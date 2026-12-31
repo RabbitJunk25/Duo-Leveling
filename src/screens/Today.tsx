@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { DayCard } from '../components/DayCard';
 import { HabitRing } from '../components/HabitRing';
 import { Icon, IconName } from '../components/icons';
 import { Card, Cta, LinkCard, Page, Section, Tick } from '../components/kit';
@@ -275,6 +276,7 @@ function Habits({ app }: { app: AppModel }) {
 }
 
 export function Today({ app }: { app: AppModel }) {
+  const showQuest = useFeature('questCard');
   const showHabits = useFeature('habits');
   const { open } = useFlow();
   const { data, busy, refresh } = app.watch;
@@ -300,7 +302,7 @@ export function Today({ app }: { app: AppModel }) {
           </SystemWindow>
         </Pressable>
       ) : null}
-      <QuestCard app={app} />
+      {showQuest ? <QuestCard app={app} /> : <DayCard app={app} />}
       {data.brand && PHONE === 'iphone' ? <PasteCard app={app} morning /> : null}
       <Feeling app={app} />
       <Section title="Today's session" />
