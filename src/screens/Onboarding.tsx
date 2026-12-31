@@ -10,6 +10,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { RestoreCard } from './Move';
 import { GlowButton, Label, pad2, Stepper, SystemWindow } from '../components/ui';
 import { MAX_MEMBERS } from '../config';
 import { CODE_LENGTH, normalizeCode } from '../ids';
@@ -114,6 +115,8 @@ export function Onboarding({ app }: { app: AppModel }) {
           Every day a Daily Quest appears: 20 pushups and 30 ab reps. Clear it to level up. Miss it and your streak
           resets.
         </Text>
+
+        {Platform.OS === 'web' ? <RestoreCard app={app} /> : null}
 
         <SystemWindow title="Player">
           <Label>Your name</Label>

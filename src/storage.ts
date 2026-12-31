@@ -4,12 +4,13 @@ import { DuelHistory } from './duo';
 import { emptyFit, FitData, goalsFromCoach } from './fit/data';
 import { readGoal } from './fit/goals';
 import { dayKey } from './logic';
+import { Bundle, LOGS_KEY, PROFILE_KEY } from './move';
 import { ExtraEntry, GroupState, LogEntry, Notes, Profile } from './types';
 import { emptyWatch, WatchData } from './watch/data';
 
 const K = {
-  profile: 'duolvl.profile.v1',
-  logs: 'duolvl.logs.v1',
+  profile: PROFILE_KEY,
+  logs: LOGS_KEY,
   extras: 'duolvl.extras.v1',
   notes: 'duolvl.notes.v1',
   group: 'duolvl.group.v2',
@@ -96,6 +97,38 @@ export const saveFit = (f: FitData) => write(K.fit, f);
 
 export const loadWatch = async () => ({ ...emptyWatch, ...(await read<Partial<WatchData>>(K.watch, {})) });
 export const saveWatch = (w: WatchData) => write(K.watch, w);
+
+// ---- Moving to another app -------------------------------------------------------------
+
+// What this phone and the relay know of each other stays behind: the new app asks for it afresh.
+const MOVED = Object.values(K).filter((k) => k !== K.group && k !== K.meta);
+const LOOKS: Record<string, string[]> = { 'duo.theme': ['dark', 'oled'], 'duo.mode': ['lite', 'pro'] };
+
+export async function exportSaved(): Promise<Bundle> {
+  const pairs = (await AsyncStorage.multiGet(MOVED)).filter((x): x is [string, string] => x[1] !== null);
+  const look: Record<string, string> = {};
+  for (const key of Object.keys(LOOKS)) {
+    const value = typeof localStorage !== 'undefined' && localStorage.getItem(key);
+    if (value) look[key] = value;
+  }
+  return { data: Object.fromEntries(pairs), look };
+}
+
+/** Puts it in place of everything that is here. */
+export async function importSaved({ data, look }: Bundle) {
+  const before = await exportSaved();
+  const put = (d: Bundle['data']) => AsyncStorage.multiSet(MOVED.filter((k) => k in d).map((k) => [k, d[k]]));
+  await resetAll();
+  try {
+    await put(data);
+  } catch (e) {
+    await resetAll();
+    await put(before.data);
+    throw e;
+  }
+  if (typeof localStorage === 'undefined') return;
+  for (const [key, allowed] of Object.entries(LOOKS)) if (allowed.includes(look[key])) localStorage.setItem(key, look[key]);
+}
 
 export async function resetAll() {
   await AsyncStorage.multiRemove(Object.values(K));

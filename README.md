@@ -100,7 +100,9 @@ Open https://rabbitjunk25.github.io/Duo-Leveling/ in **Chrome**. There is no app
 - Alerts are best effort. If one is late, the app still shows your party's progress whenever you open it.
 - A member who leaves, or whose phone is silent for 30 days, frees their place. After 7 silent days they no longer count for
   the party streak.
-- Deleting the app (or the Home Screen icon) erases that phone's history. Your party keeps your last summary.
+- Deleting the app (or the Home Screen icon) erases that phone's history. Your party keeps your last summary. To keep it, use
+  **Move my progress** in Settings first: it copies everything, your party included, as text that you paste on the first
+  screen of the new app.
 - Updating: push a change to `main` and GitHub rebuilds the web version (Actions tab). Phones get it when the app is reopened.
 
 ## For developers

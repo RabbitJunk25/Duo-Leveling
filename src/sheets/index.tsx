@@ -3,6 +3,7 @@ import type { SheetPage } from '../flow/context';
 import { Calendar } from '../screens/Calendar';
 import { Coach } from '../screens/Coach';
 import { Journal } from '../screens/Journal';
+import { Move } from '../screens/Move';
 import { Settings } from '../screens/Settings';
 import { Shelves } from '../screens/Shelves';
 import { Status } from '../screens/Status';
@@ -56,6 +57,8 @@ export function SheetView({ page, app, update }: { page: SheetPage; app: AppMode
       return <ShortcutSheet app={app} />;
     case 'shelves':
       return <Shelves app={app} />;
+    case 'move':
+      return <Move app={app} />;
     case 'settings':
       return <Settings app={app} update={update} />;
   }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { groupCode as newGroupCode, normalizeCode, uuid } from './ids';
 import { CoachData, emptyCoach } from './coach/data';
 import { MAX_REST_DAYS, needsRest, restDays, swapFor, updateRest } from './coach/injury';
@@ -7,6 +7,7 @@ import { emptyFit, FitData } from './fit/data';
 import { MAX_CHEERS, newCheers } from './fit/raid';
 import { Session } from './fit/week';
 import { addDays, buildState, dayKey, DayTotal, isCleared, statsFor, statsFromState, totalsByDay } from './logic';
+import { Found, PROFILE_KEY } from './move';
 import { cancelDailyReminder, scheduleDailyReminder } from './notifications';
 import { pushSubscription } from './push';
 import * as relay from './relay';
@@ -548,6 +549,28 @@ export function useApp() {
     setGroup(store.emptyGroup);
   }, [forgetWatch]);
 
+  /** Takes in what was copied in another app, then starts again with it. Returns what went wrong, or null. */
+  const restore = useCallback(async (found: Found) => {
+    if (Platform.OS !== 'web') return 'This only works in the web version.';
+    clearTimeout(noteSync.current);
+    const before = profileRef.current;
+    // A sync that is on its way sees that this player is gone and saves nothing.
+    profileRef.current = null;
+    metaRef.current = {};
+    try {
+      await store.importSaved(found);
+    } catch {
+      if (before) window.location.reload();
+      return "Your phone didn't have room to save it.";
+    }
+    // Whoever was in this app instead shouldn't stay behind in a party.
+    const after = JSON.parse(found.data[PROFILE_KEY]) as Profile;
+    if (before?.groupCode && (before.id !== after.id || before.groupCode !== after.groupCode))
+      await Promise.race([relay.leaveParty(before.groupCode, before.id).catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
+    window.location.reload();
+    return null;
+  }, []);
+
   return {
     today,
     ready,
@@ -579,6 +602,7 @@ export function useApp() {
     removeExtra,
     setNote,
     resetEverything,
+    restore,
   };
 }
 

@@ -159,6 +159,15 @@ export function Settings({ app, update }: { app: AppModel; update: AppUpdate }) 
 
       <PushCard app={app} always />
 
+      {Platform.OS === 'web' ? (
+        <LinkCard
+          icon="swap"
+          title="Move my progress"
+          detail="Take everything to a new icon or phone"
+          onPress={() => open({ kind: 'move' })}
+        />
+      ) : null}
+
       <UpdateCard update={update} />
 
       <GlowButton label="Erase all data" small outline color={colors.danger} onPress={confirmReset} style={{ marginTop: 16 }} />
